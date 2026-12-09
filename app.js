@@ -31,10 +31,16 @@ const icon = (name, cls='') => `<svg class="icon ${cls}" viewBox="0 0 24 24" fil
 let data, lectures = [], bank = [], store = readStore(), quiz = null, flash = null, quizTimer = null;
 let sourcePage = 1, sourceRotation = 0, sourceZoom = false;
 function readStore() {
-  try { const s = JSON.parse(localStorage.getItem('statistica-v1')); return {read:[],saved:[],attempts:[],known:[],...s}; }
+  try { const s = JSON.parse(localStorage.getItem('statistica-progress-v1')); return {read:[],saved:[],attempts:[],known:[],...s}; }
   catch { return {read:[],saved:[],attempts:[],known:[]}; }
 }
-function persist() { try { localStorage.setItem('statistica-v1',JSON.stringify(store)); } catch { toast('Браузер не разрешает сохранить прогресс.'); } }
+function persist() {
+  try { localStorage.setItem('statistica-progress-v1',JSON.stringify(store)); }
+  catch { toast('Браузер не разрешает сохранить прогресс.'); }
+  const badge=$('.progress-dot'), link=$('.nav-progress');
+  if(badge)badge.textContent=`${store.read.length}/${lectures.length}`;
+  if(link)link.setAttribute('aria-label',`Мой прогресс: ${store.read.length} из ${lectures.length} тем изучено`);
+}
 function toast(s) { $('#toast').textContent=s; $('#toast').classList.add('visible'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),2700); }
 const plural = (n, forms) => forms[n%10===1 && n%100!==11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2];
 const qLabel = n => `${n} ${plural(n,['вопрос','вопроса','вопросов'])}`;
@@ -46,7 +52,7 @@ const best = id => Math.max(0,...store.attempts.filter(a=>a.topic===id).map(a=>M
 
 function header(home=false) {
   $('#header').className=`header ${home?'on-purple':''}`;
-  $('#header').innerHTML=`<div class="nav-wrap"><a class="brand" href="#" aria-label="Статистика — главная"><span class="brand-symbol">${icon('chart')}</span>статистика<span class="brand-dot">.</span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="#lectures" class="${location.hash.startsWith('#lecture')?'active':''}">Материалы</a><a href="#quiz" class="${location.hash.startsWith('#quiz')?'active':''}">Квизы</a><a href="#flashcards" class="${location.hash.startsWith('#flashcards')?'active':''}">Карточки</a><a href="#sources">Конспект</a></nav><a class="nav-progress" href="#progress">${icon('chart')}<span>Мой прогресс</span><span class="progress-dot">${store.read.length}/${lectures.length}</span></a><button class="mobile-menu icon-button" aria-label="Открыть меню" aria-expanded="false">${icon('menu')}</button></div><nav class="mobile-nav" aria-label="Мобильная навигация" hidden><a href="#lectures">Материалы</a><a href="#quiz">Квизы</a><a href="#flashcards">Карточки</a><a href="#sources">Конспект</a><a href="#progress">Мой прогресс</a></nav>`;
+  $('#header').innerHTML=`<div class="nav-wrap"><a class="brand" href="#" aria-label="Статистика — главная"><span class="brand-symbol">${icon('chart')}</span>статистика<span class="brand-dot">.</span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="#lectures" class="${location.hash.startsWith('#lecture')?'active':''}">Материалы</a><a href="#quiz" class="${location.hash.startsWith('#quiz')?'active':''}">Квизы</a><a href="#flashcards" class="${location.hash.startsWith('#flashcards')?'active':''}">Карточки</a><a href="#sources">Конспект</a></nav><a class="nav-progress" href="#progress" aria-label="Мой прогресс: ${store.read.length} из ${lectures.length} тем изучено">${icon('chart')}<span>Мой прогресс</span><span class="progress-dot">${store.read.length}/${lectures.length}</span></a><button class="mobile-menu icon-button" aria-label="Открыть меню" aria-expanded="false">${icon('menu')}</button></div><nav class="mobile-nav" aria-label="Мобильная навигация" hidden><a href="#lectures">Материалы</a><a href="#quiz">Квизы</a><a href="#flashcards">Карточки</a><a href="#sources">Конспект</a><a href="#progress">Мой прогресс</a></nav>`;
   $('.mobile-menu').onclick=e=>{const open=e.currentTarget.getAttribute('aria-expanded')==='true';e.currentTarget.setAttribute('aria-expanded',!open);$('.mobile-nav').hidden=open;};
   $('#footer').innerHTML=`<div class="footer-wrap"><a class="brand" href="#"><span class="brand-symbol">${icon('chart')}</span>статистика.</a><p>Статистические методы анализа данных.<br>Твой конспект. Твой темп. Твой результат.</p><div><a href="#sources">23 страницы конспекта</a><a href="#progress">Прогресс на этом устройстве</a></div><span class="footer-note">Сделано для подготовки к экзамену</span></div>`;
 }
