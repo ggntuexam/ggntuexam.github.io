@@ -30,3 +30,7 @@ body{font-size:16px}.hero-description,.section-heading p,.lesson-card p,.practic
 /* Keep page changes immediate; section links opt into smooth scrolling. */
 html{scroll-behavior:auto}
 .lesson-card h3 a{display:block}
+
+/* Compact hero with direct study actions. */
+.hero{min-height:0;padding:48px 24px 64px}
+@media(max-width:640px){.hero{padding:32px 18px 44px}}
