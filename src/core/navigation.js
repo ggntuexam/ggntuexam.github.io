@@ -1,8 +1,10 @@
-import { courseId } from './state.js';
+import { courseId, academicContext } from './state.js';
+import { academicHref } from './academics.js';
 
 export function courseHref(path = '') {
   path = path.replace(/^#/, '');
   if (path === 'main' || path.startsWith('section-')) return '#' + path;
+  if (!courseId) return academicHref(academicContext);
   return '#' + (courseId === 'os' ? 'os' + (path ? '/' : '') : '') + path;
 }
 

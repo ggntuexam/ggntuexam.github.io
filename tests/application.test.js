@@ -98,7 +98,9 @@ test('Both courses work after module extraction and keep progress isolated', asy
     await route();
     contains('Разберись в ОС.');
     assert.equal(
-      document.querySelector('.course-option[aria-current]').getAttribute('href'),
+      document
+        .querySelector('.study-picker-course .course-option[aria-current]')
+        .getAttribute('href'),
       '#os',
     );
     assert.equal(document.querySelector('#course-picker').getAttribute('aria-expanded'), 'false');
@@ -179,6 +181,37 @@ test('Both courses work after module extraction and keep progress isolated', asy
     await nav('#os/practice');
     assert.ok(document.querySelector('[data-reviewed="1"]').checked);
     assert.equal(errors.length, 1);
+    const storedProgress = localStorage.getItem('ggntu-os-progress-v1');
+    await nav('#program?faculty=ipit&year=1');
+    contains('Материалы пока не добавлены');
+    assert.equal(document.querySelectorAll('.study-picker-course .course-option').length, 0);
+    assert.equal(document.querySelector('.desktop-nav'), null);
+    click('#faculty-picker');
+    click('.study-picker-faculty a[href*="faculty=energy"]');
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
+    await route();
+    contains('Энергетика');
+    contains('Материалы пока не добавлены');
+    assert.equal(
+      document.querySelector('.study-picker-course .course-trigger-name').textContent.trim(),
+      'Пока нет предметов',
+    );
+    await nav('#program?faculty=ipit&year=2');
+    contains('Выбери предмет');
+    assert.equal(document.querySelectorAll('.program-subject').length, 2);
+    assert.equal(document.querySelectorAll('.study-picker-course .course-option').length, 2);
+    await nav('#os/lecture/os-memory');
+    contains('Управление памятью');
+    assert.equal(
+      document.querySelector('.study-picker-faculty .course-trigger-name').textContent.trim(),
+      'ИПИТ',
+    );
+    assert.equal(
+      document.querySelector('.study-picker-year .course-trigger-name').textContent.trim(),
+      '2 курс',
+    );
+    assert.equal(localStorage.getItem('ggntu-os-progress-v1'), storedProgress);
+    assert.deepEqual(JSON.parse(localStorage.getItem('statistica-progress-v1')), seed);
   } finally {
     stopQuiz();
     dom.window.close();
