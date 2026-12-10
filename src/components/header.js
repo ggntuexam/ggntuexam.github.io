@@ -1,11 +1,14 @@
 import { html } from '../shared/html.js';
-import { $, esc } from '../shared/dom.js';
+import { $ } from '../shared/dom.js';
 import { icon } from '../shared/icons.js';
 import { courseHref } from '../core/navigation.js';
-import { COURSES } from '../core/courses.js';
 import { courseId, currentPath, store, lectures } from '../core/state.js';
+import { coursePicker, initializeCoursePicker } from './course-picker.js';
+
+let disposeCoursePicker = () => {};
 
 function header(home = false) {
+  disposeCoursePicker();
   $('#header').className = `header ${home ? 'on-purple' : ''}`;
   $('#header').innerHTML = html`<div class="nav-wrap">
       <div class="nav-identity">
@@ -13,19 +16,7 @@ function header(home = false) {
           ><span class="brand-symbol"
             ><img src="assets/brand/ggntu-emblem.svg" alt="" aria-hidden="true" /></span
           >ГГНТУ<span class="brand-dot"> · </span>Экзамены</a
-        ><label class="course-picker"
-          ><span class="sr-only">Выбрать предмет</span
-          ><select id="course-picker" aria-label="Выбрать предмет">
-            ${Object.entries(COURSES)
-              .map(
-                ([id, c]) =>
-                  html`<option value="${id}" ${id === courseId ? 'selected' : ''}>
-                    ${esc(c.title)}
-                  </option>`,
-              )
-              .join('')}
-          </select></label
-        >
+        >${coursePicker()}
       </div>
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a
@@ -58,9 +49,7 @@ function header(home = false) {
       ><a href="${courseHref(`sources`)}">${courseId === 'os' ? 'Курс и практика' : 'Конспект'}</a
       ><a href="${courseHref(`progress`)}">Мой прогресс</a>
     </nav>`;
-  $('#course-picker').onchange = (e) => {
-    location.hash = e.target.value === 'os' ? 'os' : '';
-  };
+  disposeCoursePicker = initializeCoursePicker($('.course-picker'));
   $('.mobile-menu').onclick = (e) => {
     const open = e.currentTarget.getAttribute('aria-expanded') === 'true';
     e.currentTarget.setAttribute('aria-expanded', !open);
