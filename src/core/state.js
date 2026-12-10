@@ -1,6 +1,8 @@
 import { COURSES } from './courses.js';
+import { DEFAULT_CONTEXT } from './academics.js';
 
 export let courseId = 'statistics';
+export let academicContext = { ...DEFAULT_CONTEXT };
 export let currentPath = '';
 export let data;
 export let lectures = [];
@@ -21,6 +23,7 @@ export const sourceImage = (page) =>
 
 export function activateCourse(id, content, progress, path) {
   courseId = id;
+  academicContext = { facultyId: COURSES[id].facultyId, year: COURSES[id].year };
   currentPath = path;
   data = content;
   lectures = content.lectures;
@@ -32,4 +35,14 @@ export function activateCourse(id, content, progress, path) {
       lecture: lecture.id,
     })),
   );
+}
+
+export function activateProgram(context) {
+  courseId = null;
+  academicContext = context;
+  currentPath = 'program';
+  data = null;
+  lectures = [];
+  bank = [];
+  store = { read: [], saved: [], attempts: [], known: [] };
 }

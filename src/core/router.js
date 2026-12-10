@@ -3,7 +3,7 @@ import { html } from '../shared/html.js';
 import { parseRoute } from './navigation.js';
 import { loadCourse } from './content.js';
 import { readStore } from './progress.js';
-import { activateCourse, course, findLecture } from './state.js';
+import { activateCourse, activateProgram, course, findLecture } from './state.js';
 import { header } from '../components/header.js';
 import { footer } from '../components/footer.js';
 import { home } from '../pages/home.js';
@@ -17,6 +17,9 @@ import { notFound } from '../pages/not-found.js';
 import { osPractice } from '../features/operating-systems/assessment.js';
 import { schedulingView } from '../features/operating-systems/scheduling-view.js';
 
+import { resolveAcademicContext, FACULTIES } from './academics.js';
+import { program } from '../pages/program.js';
+
 let routeVersion = 0;
 
 export async function route() {
@@ -26,30 +29,43 @@ export async function route() {
   stopQuiz();
   $('#main').setAttribute('aria-busy', 'true');
   try {
-    const content = await loadCourse(target.courseId);
-    if (version !== routeVersion) return;
-    activateCourse(target.courseId, content, readStore(target.courseId), target.path);
-    header(!page);
-    footer();
-    $('#footer').hidden = page === 'exam' || (page === 'quiz' && !!id);
-    document.body.classList.toggle('quiz-active', $('#footer').hidden);
-    if (!page) home();
-    else if (page === 'lectures') catalog(target.query.get('q') || '');
-    else if (page === 'lecture') lectureView(id);
-    else if (page === 'quiz' && !id) quizHub();
-    else if (page === 'quiz') startQuiz(id);
-    else if (page === 'exam') startQuiz('all', true);
-    else if (page === 'flashcards') flashcards(id || 'all');
-    else if (page === 'sources') sources();
-    else if (page === 'progress') progress();
-    else if (page === 'practice' && target.courseId === 'os') osPractice();
-    else if (page === 'scheduling' && target.courseId === 'os') schedulingView();
-    else notFound();
-    document.title =
-      page === 'lecture' && findLecture(id)
-        ? `${findLecture(id).title} — ГГНТУ · Экзамены`
-        : `${course().title} — ГГНТУ · Экзамены`;
-    document.querySelector('meta[name="description"]').content = content.description;
+    if (page === 'program') {
+      const context = resolveAcademicContext(target.query);
+      activateProgram(context);
+      header(true);
+      footer();
+      $('#footer').hidden = false;
+      document.body.classList.remove('quiz-active');
+      program();
+      document.title = `${FACULTIES[context.facultyId].short} · ${context.year} курс — ГГНТУ · Экзамены`;
+      document.querySelector('meta[name="description"]').content =
+        'Выбери факультет, курс и предмет для подготовки к экзаменам ГГНТУ.';
+    } else {
+      const content = await loadCourse(target.courseId);
+      if (version !== routeVersion) return;
+      activateCourse(target.courseId, content, readStore(target.courseId), target.path);
+      header(!page);
+      footer();
+      $('#footer').hidden = page === 'exam' || (page === 'quiz' && !!id);
+      document.body.classList.toggle('quiz-active', $('#footer').hidden);
+      if (!page) home();
+      else if (page === 'lectures') catalog(target.query.get('q') || '');
+      else if (page === 'lecture') lectureView(id);
+      else if (page === 'quiz' && !id) quizHub();
+      else if (page === 'quiz') startQuiz(id);
+      else if (page === 'exam') startQuiz('all', true);
+      else if (page === 'flashcards') flashcards(id || 'all');
+      else if (page === 'sources') sources();
+      else if (page === 'progress') progress();
+      else if (page === 'practice' && target.courseId === 'os') osPractice();
+      else if (page === 'scheduling' && target.courseId === 'os') schedulingView();
+      else notFound();
+      document.title =
+        page === 'lecture' && findLecture(id)
+          ? `${findLecture(id).title} — ГГНТУ · Экзамены`
+          : `${course().title} — ГГНТУ · Экзамены`;
+      document.querySelector('meta[name="description"]').content = content.description;
+    }
     window.scrollTo(0, 0);
     if ($('#source-dialog').open) $('#source-dialog').close();
     $('#main').focus({ preventScroll: true });

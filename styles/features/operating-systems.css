@@ -11,11 +11,9 @@
   border: 0;
 }
 .nav-identity {
-  flex: 0 1 292px;
+  flex: 0 1 auto;
   min-width: 0;
-  padding: 16px 0;
-  display: grid;
-  gap: 8px;
+  padding: 0;
 }
 .nav-identity .brand {
   font-size: 21px;
@@ -413,9 +411,6 @@
   .mobile-menu {
     display: inline-grid !important;
   }
-  .nav-identity {
-    flex-basis: 292px;
-  }
   .nav-progress {
     margin-left: auto;
     width: auto;
@@ -476,13 +471,12 @@
 @media (max-width: 640px) {
   .nav-wrap {
     gap: 10px;
-    min-height: 98px;
+    min-height: 72px;
   }
   .nav-identity {
     flex: 1;
     max-width: 292px;
-    padding: 13px 0;
-    gap: 7px;
+    padding: 0;
   }
   .nav-identity .brand {
     font-size: 18px;

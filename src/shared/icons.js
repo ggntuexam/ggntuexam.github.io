@@ -1,4 +1,6 @@
 const icons = {
+  university: '<path d="m3 9 9-6 9 6M4 10h16M6 10v9m6-9v9m6-9v9M3 21h18"/><path d="M11 7h2"/>',
+  graduation: '<path d="m2 9 10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6m4-2v7"/>',
   book: '<path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z"/><path d="M22 4h-6a3 3 0 0 0-3 3v14a4 4 0 0 1 4-3h5z"/>',
   search: '<circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.5 4.5"/>',
   bolt: '<path d="m14 2-10 12h7l-1 8 10-12h-7z"/>',
