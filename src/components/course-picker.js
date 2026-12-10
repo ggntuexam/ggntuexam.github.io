@@ -1,5 +1,6 @@
 import { COURSES } from '../core/courses.js';
-import { courseId } from '../core/state.js';
+import { courseId, academicContext } from '../core/state.js';
+import { subjectsFor, subjectHref } from '../core/academics.js';
 import { esc } from '../shared/dom.js';
 import { html } from '../shared/html.js';
 import { icon } from '../shared/icons.js';
@@ -7,45 +8,74 @@ import { icon } from '../shared/icons.js';
 const courseIcons = { statistics: 'chart', os: 'cpu' };
 
 export function coursePicker() {
-  const selected = COURSES[courseId];
-  return html`<div class="course-picker">
+  const subjects = subjectsFor(academicContext);
+  return pickerMarkup({
+    id: 'course',
+    label: 'Предмет',
+    name: COURSES[courseId]?.title || (subjects.length ? 'Выбрать предмет' : 'Пока нет предметов'),
+    symbol: courseIcons[courseId] || 'book',
+    menuLabel: 'Выбери предмет',
+    options: subjects.map(([id, subject]) => ({
+      href: subjectHref(id),
+      title: subject.short,
+      description: subject.title,
+      symbol: courseIcons[id],
+      current: id === courseId,
+    })),
+    empty: 'Для выбранных факультета и курса материалы пока не добавлены.',
+  });
+}
+
+export function pickerMarkup({ id, label, name, symbol, menuLabel, options, empty }) {
+  return html`<div class="course-picker study-picker-${id}">
     <button
       type="button"
       class="course-trigger"
-      id="course-picker"
-      aria-label="Выбрать предмет. Сейчас: ${esc(selected.title)}"
+      id="${id}-picker"
+      aria-label="Выбрать ${label.toLocaleLowerCase('ru')}. Сейчас: ${esc(name)}"
       aria-expanded="false"
-      aria-controls="course-menu"
+      aria-controls="${id}-menu"
     >
-      <span class="course-trigger-icon">${icon(courseIcons[courseId])}</span>
-      <span class="course-trigger-copy">
-        <span class="course-trigger-label">Текущий предмет</span>
-        <span class="course-trigger-name">${esc(selected.short)}</span>
-      </span>
+      <span class="course-trigger-icon">${icon(symbol)}</span>
+      <span class="course-trigger-copy"
+        ><span class="course-trigger-label">${label}</span>
+        <span class="course-trigger-name">${esc(name)}</span></span
+      >
       <span class="course-trigger-chevron">${icon('chevron')}</span>
     </button>
-    <nav class="course-menu" id="course-menu" aria-label="Выбор предмета" hidden>
-      <p class="course-menu-label">Выбери предмет</p>
-      ${Object.entries(COURSES)
-        .map(
-          ([id, course]) =>
-            html`<a
-              class="course-option"
-              href="${id === 'os' ? '#os' : '#'}"
-              ${id === courseId ? 'aria-current="true"' : ''}
-            >
-              <span class="course-option-icon">${icon(courseIcons[id])}</span>
-              <span class="course-option-copy">
-                <span class="course-option-title">${esc(course.short)}</span>
-                <span class="course-option-description">${esc(course.title)}</span>
-              </span>
-              <span class="course-option-status">
-                ${icon(id === courseId ? 'check' : 'chevron')}
-                ${id === courseId ? '<span class="sr-only">Выбран</span>' : ''}
-              </span>
-            </a>`,
-        )
-        .join('')}
+    <nav
+      class="course-menu"
+      id="${id}-menu"
+      aria-label="Выбор ${id === 'course' ? 'предмета' : id === 'faculty' ? 'факультета' : 'курса'}"
+      hidden
+    >
+      <p class="course-menu-label">${menuLabel}</p>
+      ${
+        options.length
+          ? options
+              .map(
+                (option) =>
+                  html`<a
+                    class="course-option"
+                    href="${option.href}"
+                    ${option.current ? 'aria-current="true"' : ''}
+                  >
+                    <span class="course-option-icon">${icon(option.symbol)}</span>
+                    <span class="course-option-copy"
+                      ><span class="course-option-title">${esc(option.title)}</span>
+                      <span class="course-option-description"
+                        >${esc(option.description)}</span
+                      ></span
+                    >
+                    <span class="course-option-status"
+                      >${icon(option.current ? 'check' : 'chevron')}
+                      ${option.current ? '<span class="sr-only">Выбран</span>' : ''}</span
+                    >
+                  </a>`,
+              )
+              .join('')
+          : html`<p class="study-picker-empty">${esc(empty)}</p>`
+      }
     </nav>
   </div>`;
 }
@@ -70,7 +100,7 @@ export function initializeCoursePicker(root) {
       if (event.key === 'Escape' && !menu.hidden) {
         event.preventDefault();
         setOpen(false, true);
-      } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      } else if (options.length && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
         event.preventDefault();
         setOpen(true);
         const index = options.indexOf(document.activeElement);

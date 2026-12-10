@@ -1,6 +1,8 @@
 /** Stable course IDs and storage keys keep existing links and progress compatible. */
 export const COURSES = {
   statistics: {
+    facultyId: 'ipit',
+    year: 2,
     title: 'Статистические методы анализа данных',
     short: 'Статистика',
     manifest: 'content/statistics/course.json',
@@ -8,6 +10,8 @@ export const COURSES = {
     categories: ['Основы', 'Анализ данных', 'Связи и модели'],
   },
   os: {
+    facultyId: 'ipit',
+    year: 2,
     title: 'Операционные системы и среды',
     short: 'Операционные системы',
     manifest: 'content/operating-systems/course.json',
