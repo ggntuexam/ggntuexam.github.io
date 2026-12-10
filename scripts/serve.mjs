@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { replaceAppAssets } from './build.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const portArgument = process.argv.indexOf('--port');
@@ -32,7 +33,13 @@ const server = createServer(async (request, response) => {
       return;
     }
     const target = (await stat(file)).isDirectory() ? resolve(file, 'index.html') : file;
-    const content = await readFile(target);
+    let content = await readFile(target);
+    if (target === resolve(root, 'index.html')) {
+      content = replaceAppAssets(content.toString(), {
+        script: 'src/main.js',
+        stylesheet: 'styles/main.css',
+      });
+    }
     response.writeHead(200, {
       'Content-Type': types[extname(target)] || 'application/octet-stream',
       'Cache-Control': 'no-store',
