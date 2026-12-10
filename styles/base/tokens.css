@@ -1,0 +1,16 @@
+:root {
+  --ink: #171f33;
+  --muted: #667085;
+  --purple: #962237;
+  --purple-dark: #771b2c;
+  --lime: #f7f7f7;
+  --line: #e6e8ed;
+  --surface: #f7f7f7;
+  --mint: #edf0f5;
+  --peach: #f9ecef;
+  --lavender: #f5e8ec;
+  --blue: #e8edf5;
+  --radius: 20px;
+  --font: 'Manrope', Arial, sans-serif;
+  color-scheme: light;
+}
