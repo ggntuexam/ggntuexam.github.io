@@ -57,8 +57,9 @@ test('Both courses work after module extraction and keep progress isolated', asy
   const scoped = () => {
     for (const link of document.querySelectorAll(
       'main a[href^="#"], header a[href^="#"], footer a[href^="#"]',
-    ))
-      assert.match(link.hash, /^#(?:os(?:\/|$)|section-)/);
+    )) {
+      if (!link.closest('.course-menu')) assert.match(link.hash, /^#(?:os(?:\/|$)|section-)/);
+    }
   };
   try {
     await nav('#');
@@ -66,10 +67,41 @@ test('Both courses work after module extraction and keep progress isolated', asy
     assert.equal(document.querySelector('.progress-dot').textContent.trim(), '1/11');
     assert.equal(document.querySelector('.hero-search'), null);
     assert.equal(document.querySelector('.study-strip'), null);
+    const picker = document.querySelector('#course-picker');
+    const menu = document.querySelector('#course-menu');
+    click('#course-picker');
+    assert.equal(picker.getAttribute('aria-expanded'), 'true');
+    assert.equal(menu.hidden, false);
+    picker.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    assert.equal(document.activeElement.getAttribute('href'), '#');
+    document.activeElement.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
+    );
+    assert.equal(document.activeElement.getAttribute('href'), '#os');
+    document.activeElement.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+    assert.equal(menu.hidden, true);
+    assert.equal(document.activeElement, picker);
+    click('#course-picker');
+    document
+      .querySelector('main')
+      .dispatchEvent(new window.MouseEvent('pointerdown', { bubbles: true }));
+    assert.equal(menu.hidden, true);
+    click('#course-picker');
+    click('.course-option[href="#os"]');
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
+    assert.equal(location.hash, '#os');
+    assert.equal(menu.hidden, true);
     await nav('#os');
     contains('Не удалось загрузить материалы');
     await route();
     contains('Разберись в ОС.');
+    assert.equal(
+      document.querySelector('.course-option[aria-current]').getAttribute('href'),
+      '#os',
+    );
+    assert.equal(document.querySelector('#course-picker').getAttribute('aria-expanded'), 'false');
     scoped();
     assert.equal(errors.length, 1, 'Only the deliberately failed request should produce an error');
     assert.equal(document.querySelector('.progress-dot').textContent.trim(), '0/11');
