@@ -1,0 +1,14 @@
+/* Official GGNTU crest: https://gstou.ru/images/header/logo-short.svg */
+.brand-symbol {
+  background: #171f33;
+  box-shadow: none;
+}
+.on-purple .brand-symbol {
+  background: transparent;
+}
+.brand-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
