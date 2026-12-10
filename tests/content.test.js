@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { COURSES } from '../src/core/courses.js';
 import { parseRoute } from '../src/core/navigation.js';
+import {
+  DEFAULT_CONTEXT,
+  FACULTIES,
+  STUDY_YEARS,
+  subjectsFor,
+  resolveAcademicContext,
+} from '../src/core/academics.js';
 
 const root = new URL('../', import.meta.url);
 const json = async (url) => JSON.parse(await readFile(url, 'utf8'));
@@ -43,4 +50,21 @@ test('Existing statistics URLs and namespaced OS routes retain their meaning', (
   assert.equal(parseRoute('#os/lecture/os-memory').id, 'os-memory');
   assert.equal(parseRoute('#os/lectures?q=Linux').query.get('q'), 'Linux');
   assert.equal(parseRoute('#os').page, '');
+});
+
+test('Subjects are available only for their faculty and study year', () => {
+  assert.deepEqual(
+    subjectsFor(DEFAULT_CONTEXT).map(([id]) => id),
+    ['statistics', 'os'],
+  );
+  assert.deepEqual(subjectsFor({ facultyId: 'ipit', year: 1 }), []);
+  assert.deepEqual(subjectsFor({ facultyId: 'energy', year: 2 }), []);
+  assert.deepEqual(
+    resolveAcademicContext(new URLSearchParams('faculty=unknown&year=99')),
+    DEFAULT_CONTEXT,
+  );
+  for (const subject of Object.values(COURSES)) {
+    assert.ok(Object.hasOwn(FACULTIES, subject.facultyId));
+    assert.ok(STUDY_YEARS.includes(subject.year));
+  }
 });

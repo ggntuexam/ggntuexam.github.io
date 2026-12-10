@@ -4,6 +4,14 @@ import { courseHref } from '../core/navigation.js';
 import { courseId, course } from '../core/state.js';
 
 function footer() {
+  if (!courseId) {
+    $('#footer').innerHTML = html`<div class="footer-wrap program-footer">
+      <a class="brand" href="${courseHref()}">ГГНТУ · Экзамены</a>
+      <p>Материалы для твоего факультета и курса.<br />Выбирай предмет и готовься в своём темпе.</p>
+      <span class="footer-note">Сделано для подготовки к экзамену</span>
+    </div>`;
+    return;
+  }
   $('#footer').innerHTML = html`<div class="footer-wrap">
     <a class="brand" href="${courseHref(``)}"
       ><span class="brand-symbol"
