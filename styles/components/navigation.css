@@ -1,0 +1,140 @@
+.header {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 10;
+  background: #ffffff;
+}
+.nav-wrap {
+  width: min(1240px, calc(100% - 64px));
+  margin: auto;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.brand-symbol {
+  width: 35px;
+  height: 35px;
+  background: var(--purple);
+  color: var(--lime);
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  margin-right: 9px;
+  box-shadow: 0 3px 8px #96223713;
+}
+.brand-symbol .icon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.4;
+}
+.brand-dot {
+  color: var(--purple);
+}
+.desktop-nav {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: #523b40;
+}
+.desktop-nav a {
+  padding: 8px 0;
+  position: relative;
+  white-space: nowrap;
+}
+.desktop-nav a:hover,
+.desktop-nav .active {
+  color: var(--purple);
+}
+.desktop-nav .active:after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--purple);
+  border-radius: 2px;
+}
+.nav-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f2f3;
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #731f2e;
+  white-space: nowrap;
+}
+.nav-progress .icon {
+  width: 18px;
+  height: 18px;
+}
+.progress-dot {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #f2e5e7;
+}
+.on-purple {
+  color: #ffffff;
+  border-bottom: 0;
+  background: #171f33;
+}
+.on-purple .brand-dot {
+  color: var(--lime);
+}
+.on-purple .brand-symbol {
+  background: #a22b41;
+  color: var(--lime);
+}
+.on-purple .desktop-nav {
+  color: #ebd7db;
+}
+.on-purple .desktop-nav a:hover,
+.on-purple .desktop-nav .active {
+  color: #ffffff;
+}
+.on-purple .nav-progress {
+  color: #ffffff;
+  background: #ffffff16;
+}
+.on-purple .progress-dot {
+  background: #ffffff1a;
+  color: #ffffff;
+}
+.mobile-menu {
+  display: none !important;
+}
+.mobile-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: #ffffff;
+  box-shadow: 0 10px 20px #1319290d;
+  padding: 12px 24px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.mobile-nav a {
+  display: block;
+  padding: 11px 8px;
+  font-weight: 600;
+}
