@@ -1,0 +1,460 @@
+.page-heading {
+  max-width: 840px;
+  margin-bottom: 35px;
+}
+.page-heading h1 {
+  font-size: 46px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-bottom: 16px;
+}
+.page-heading p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e9dcde;
+  border-radius: 13px;
+  padding: 0 17px;
+  min-height: 53px;
+  max-width: 700px;
+  flex: 1;
+  color: #886269;
+  background: #ffffff;
+}
+.search-field:focus-within {
+  border-color: #c5344f;
+  box-shadow: 0 0 0 3px #9622370c;
+}
+.search-field input {
+  padding: 13px 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.search-field input::placeholder {
+  color: #8a646b;
+}
+.search-field .icon {
+  width: 20px;
+  height: 20px;
+}
+.saved-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #64484d;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.saved-filter input {
+  accent-color: var(--purple);
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+}
+.saved-filter .icon {
+  width: 16px;
+  height: 16px;
+}
+.result-count {
+  font-size: 12px;
+  margin-bottom: 17px;
+  color: #7c5a60;
+}
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 70px 20px;
+  background: #fbf8f8;
+  border-radius: 18px;
+}
+.empty-state > .icon {
+  width: 36px;
+  height: 36px;
+  color: #cb3a55;
+  margin-bottom: 17px;
+}
+.empty-state h1,
+.empty-state h2 {
+  font-size: 32px;
+}
+.empty-state h3 {
+  font-size: 24px;
+}
+.empty-state p {
+  margin: 14px auto 23px;
+  font-size: 14px;
+  max-width: 600px;
+}
+.empty-state.page {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  min-height: 40vh;
+}
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #876269;
+  margin-bottom: 38px;
+}
+.breadcrumbs a {
+  color: #5e4449;
+}
+.breadcrumbs a:hover {
+  color: var(--purple);
+}
+.breadcrumbs .icon {
+  width: 13px;
+  height: 13px;
+}
+.reading-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 66px;
+}
+.reading-sidebar {
+  align-self: start;
+  position: sticky;
+  top: 28px;
+}
+.reading-sidebar > .eyebrow {
+  color: #876168;
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+.reading-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #f0e1e4;
+}
+.reading-sidebar nav a {
+  padding: 10px 0 10px 16px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 11px;
+  color: #7b595f;
+  line-height: 1.6;
+}
+.reading-sidebar nav a:hover {
+  color: #93273b;
+}
+.reading-sidebar nav a.current {
+  color: var(--purple);
+  border-left-color: var(--purple);
+  font-weight: 700;
+}
+.sidebar-quiz {
+  margin-top: 35px;
+  background: #f9f3f4;
+  padding: 22px;
+  border-radius: 15px;
+}
+.sidebar-quiz > .icon {
+  color: var(--purple);
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+}
+.sidebar-quiz h3 {
+  font-size: 19px;
+}
+.sidebar-quiz p {
+  font-size: 11px;
+  margin: 6px 0 17px;
+  color: #825e65;
+}
+.sidebar-quiz .button {
+  font-size: 11px;
+  min-height: 40px;
+  padding: 10px 17px;
+  width: 100%;
+}
+.lecture-article {
+  max-width: 800px;
+  min-width: 0;
+}
+.lecture-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+.lecture-category .icon {
+  width: 14px;
+  height: 14px;
+}
+.lecture-article h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.04em;
+}
+.lecture-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #74545a;
+}
+.reading-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: #876168;
+  font-size: 10px;
+  margin-top: 22px;
+}
+.reading-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.reading-meta .icon {
+  width: 14px;
+  height: 14px;
+}
+.inline-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  color: #79585e;
+  font-size: 10px;
+  padding: 0;
+  margin-left: auto;
+}
+.inline-save:hover {
+  color: var(--purple);
+}
+.article-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 30px 0;
+}
+.article-section {
+  margin: 0 0 38px;
+  scroll-margin-top: 30px;
+}
+.article-section h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+.article-section p {
+  color: #62474c;
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+.formula-box {
+  background: #f9f3f4;
+  border: 1px solid #f2e4e7;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 22px 0;
+  color: #751f2f;
+}
+.formula-box > span {
+  display: block;
+  font-size: 10px;
+  color: #ba314a;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.formula-box > div {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.9;
+  color: #691c2a;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+}
+.example-box {
+  padding: 20px 23px;
+  border-radius: 12px;
+  background: #f8f1f2;
+  border: 1px solid #eee3e5;
+  margin: 22px 0;
+}
+.example-box > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #61464b;
+  margin-bottom: 9px;
+}
+.example-box .icon {
+  width: 17px;
+  height: 17px;
+}
+.example-box p {
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 0;
+  color: #6c4e53;
+}
+.terms-list {
+  margin: 0 0 22px;
+}
+.terms-list > div {
+  padding: 16px 0;
+  border-bottom: 1px solid #f2e8ea;
+}
+.terms-list dt {
+  font-size: 14px;
+  color: #7a2031;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.terms-list dd {
+  margin: 0;
+  color: #77565c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.source-note {
+  background: #f8f0f2;
+  border: 1px solid #e8d0d5;
+  border-radius: 14px;
+  padding: 23px;
+  margin: 34px 0;
+}
+.source-note h3 {
+  font-size: 16px;
+  color: #7d2132;
+  margin-bottom: 9px;
+}
+.source-note p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #9a293e;
+  margin: 8px 0;
+}
+.source-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-top: 22px;
+}
+.source-thumb {
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid #eee0e3;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+.source-thumb img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  object-position: top;
+  background: #f6eeef;
+}
+.source-thumb > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a585e;
+}
+.source-thumb .icon {
+  width: 13px;
+  height: 13px;
+}
+.source-thumb:hover {
+  border-color: #ca3752;
+}
+.lecture-complete {
+  padding: 27px;
+  background: #faf5f6;
+  border-radius: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  margin: 37px 0 28px;
+}
+.lecture-complete > div {
+  width: 100%;
+  margin-bottom: 11px;
+}
+.lecture-complete > div > .icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 7px;
+  background: #f2e5e7;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+.lecture-complete h3 {
+  font-size: 19px;
+}
+.lecture-complete p {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #88636a;
+}
+.lecture-complete .button {
+  min-height: 43px;
+  font-size: 11px;
+  padding: 10px 16px;
+}
+.lecture-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+}
+.lecture-pagination a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #926971;
+  max-width: 48%;
+}
+.lecture-pagination a:last-child {
+  text-align: right;
+}
+.lecture-pagination strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8e2639;
+  margin-top: 5px;
+}
+.lecture-pagination .icon {
+  width: 15px;
+  height: 15px;
+}

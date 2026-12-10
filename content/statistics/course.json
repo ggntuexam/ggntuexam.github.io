@@ -1,0 +1,134 @@
+{
+  "title": "Статистические методы анализа данных",
+  "description": "Конспект, формулы и практика для подготовки к экзамену по 23 фотографиям лекций.",
+  "sources": [
+    {
+      "page": 1,
+      "file": "assets/notes/statistics/page-01.jpg",
+      "original": "photo_2026-12-09 21.43.32.jpeg"
+    },
+    {
+      "page": 2,
+      "file": "assets/notes/statistics/page-02.jpg",
+      "original": "photo_2026-12-09 21.43.35.jpeg"
+    },
+    {
+      "page": 3,
+      "file": "assets/notes/statistics/page-03.jpg",
+      "original": "photo_2026-12-09 21.43.37.jpeg"
+    },
+    {
+      "page": 4,
+      "file": "assets/notes/statistics/page-04.jpg",
+      "original": "photo_2026-12-09 21.43.39.jpeg"
+    },
+    {
+      "page": 5,
+      "file": "assets/notes/statistics/page-05.jpg",
+      "original": "photo_2026-12-09 21.43.41.jpeg"
+    },
+    {
+      "page": 6,
+      "file": "assets/notes/statistics/page-06.jpg",
+      "original": "photo_2026-12-09 21.43.43.jpeg"
+    },
+    {
+      "page": 7,
+      "file": "assets/notes/statistics/page-07.jpg",
+      "original": "photo_2026-12-09 21.43.45.jpeg"
+    },
+    {
+      "page": 8,
+      "file": "assets/notes/statistics/page-08.jpg",
+      "original": "photo_2026-12-09 21.43.47.jpeg"
+    },
+    {
+      "page": 9,
+      "file": "assets/notes/statistics/page-09.jpg",
+      "original": "photo_2026-12-09 21.43.48.jpeg"
+    },
+    {
+      "page": 10,
+      "file": "assets/notes/statistics/page-10.jpg",
+      "original": "photo_2026-12-09 21.43.50.jpeg"
+    },
+    {
+      "page": 11,
+      "file": "assets/notes/statistics/page-11.jpg",
+      "original": "photo_2026-12-09 21.43.51.jpeg"
+    },
+    {
+      "page": 12,
+      "file": "assets/notes/statistics/page-12.jpg",
+      "original": "photo_2026-12-09 21.43.53.jpeg"
+    },
+    {
+      "page": 13,
+      "file": "assets/notes/statistics/page-13.jpg",
+      "original": "photo_2026-12-09 21.43.54.jpeg"
+    },
+    {
+      "page": 14,
+      "file": "assets/notes/statistics/page-14.jpg",
+      "original": "photo_2026-12-09 21.43.56.jpeg"
+    },
+    {
+      "page": 15,
+      "file": "assets/notes/statistics/page-15.jpg",
+      "original": "photo_2026-12-09 21.43.57.jpeg"
+    },
+    {
+      "page": 16,
+      "file": "assets/notes/statistics/page-16.jpg",
+      "original": "photo_2026-12-09 21.43.59.jpeg"
+    },
+    {
+      "page": 17,
+      "file": "assets/notes/statistics/page-17.jpg",
+      "original": "photo_2026-12-09 21.44.00.jpeg"
+    },
+    {
+      "page": 18,
+      "file": "assets/notes/statistics/page-18.jpg",
+      "original": "photo_2026-12-09 21.44.02.jpeg"
+    },
+    {
+      "page": 19,
+      "file": "assets/notes/statistics/page-19.jpg",
+      "original": "photo_2026-12-09 21.44.03.jpeg"
+    },
+    {
+      "page": 20,
+      "file": "assets/notes/statistics/page-20.jpg",
+      "original": "photo_2026-12-09 21.44.04.jpeg"
+    },
+    {
+      "page": 21,
+      "file": "assets/notes/statistics/page-21.jpg",
+      "original": "photo_2026-12-09 21.44.06.jpeg"
+    },
+    {
+      "page": 22,
+      "file": "assets/notes/statistics/page-22.jpg",
+      "original": "photo_2026-12-09 21.44.07.jpeg"
+    },
+    {
+      "page": 23,
+      "file": "assets/notes/statistics/page-23.jpg",
+      "original": "photo_2026-12-09 21.44.08.jpeg"
+    }
+  ],
+  "lectures": [
+    "lectures/01-statistics-intro.json",
+    "lectures/02-statistical-methods-practice.json",
+    "lectures/03-averages.json",
+    "lectures/04-variation-theory.json",
+    "lectures/05-variation-practice.json",
+    "lectures/06-variance-practice.json",
+    "lectures/07-sampling-theory.json",
+    "lectures/08-pair-regression.json",
+    "lectures/09-nonlinear-regression.json",
+    "lectures/10-multiple-regression.json",
+    "lectures/11-time-series.json"
+  ]
+}

@@ -1,0 +1,145 @@
+.flash-page {
+  max-width: 900px;
+}
+.flash-page .page-heading {
+  text-align: center;
+  margin: 0 auto 30px;
+  max-width: none;
+}
+.flash-page .page-heading h1 {
+  font-size: 43px;
+}
+.select-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #866168;
+  max-width: 700px;
+  margin: 0 auto 32px;
+}
+.select-label select {
+  background: #ffffff;
+  border: 1px solid #eedce0;
+  padding: 11px 36px 11px 13px;
+  border-radius: 9px;
+  color: #78575d;
+  font-size: 11px;
+  width: 100%;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+.flash-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  color: #8d666d;
+  max-width: 700px;
+  margin: 0 auto 13px;
+}
+.flash-meta strong {
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+}
+.flash-page #flash-content > .quiz-progress {
+  max-width: 700px;
+  margin: auto;
+}
+.flash-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  min-height: 335px;
+  max-width: 700px;
+  width: 100%;
+  margin: 23px auto 25px;
+  background: linear-gradient(120deg, #f7eff0, #faf5f6);
+  border: 1px solid #f0e1e4;
+  border-radius: 22px;
+  padding: 32px 48px;
+  color: #882436;
+  box-shadow: 0 8px 28px #691c2a05;
+}
+.flash-card:hover {
+  border-color: #d6adb5;
+}
+.flash-card-label {
+  font-size: 10px;
+  color: #bf334c;
+  font-weight: 700;
+}
+.flash-card > strong {
+  font-size: 33px;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  max-width: 580px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+.flash-card.flipped {
+  background: #edf0f5;
+  border-color: #d6dce6;
+  color: #364763;
+}
+.flash-card.flipped .flash-card-label,
+.flash-card.flipped .flash-hint {
+  color: #667085;
+}
+.flash-card.flipped > strong {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: -0.02em;
+}
+.flash-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: #cb3b55;
+}
+.flash-hint .icon {
+  width: 13px;
+  height: 13px;
+}
+.flash-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 0 19px;
+}
+.flash-actions .button {
+  min-width: 170px;
+  font-size: 12px;
+  min-height: 47px;
+}
+.flash-page .muted {
+  font-size: 10px;
+  color: #936a72;
+}
+.flash-done {
+  text-align: center;
+  background: #f9f3f4;
+  border-radius: 20px;
+  padding: 55px 25px;
+}
+.flash-done > .icon {
+  width: 50px;
+  height: 50px;
+  color: #8a2537;
+  margin-bottom: 18px;
+}
+.flash-done h2 {
+  font-size: 30px;
+}
+.flash-done p {
+  font-size: 13px;
+  margin: 16px 0 25px;
+  color: #8d666d;
+}
