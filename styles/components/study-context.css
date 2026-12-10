@@ -8,10 +8,10 @@
 .study-context {
   width: min(1240px, calc(100% - 64px));
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.65fr) minmax(0, 1.8fr);
-  gap: 16px;
+  grid-template-columns: 190px 150px minmax(0, 430px);
+  gap: 12px;
   margin: 0 auto;
-  padding: 26px 0 32px;
+  padding: 16px 0 20px;
   border-top: 1px solid var(--line);
 }
 .on-purple .study-context {
@@ -23,43 +23,43 @@
 }
 .study-context .course-trigger {
   height: 100%;
-  min-height: 98px;
-  padding: 18px;
-  gap: 14px;
-  border-radius: 20px;
+  min-height: 56px;
+  padding: 9px 10px;
+  gap: 10px;
+  border-radius: 15px;
 }
 .study-context .course-trigger-icon {
-  flex-basis: 44px;
-  width: 44px;
-  height: 48px;
-  border-radius: 14px;
+  flex-basis: 32px;
+  width: 32px;
+  height: 34px;
+  border-radius: 10px;
 }
 .study-context .course-trigger-icon .icon {
-  width: 25px;
-  height: 25px;
+  width: 19px;
+  height: 19px;
 }
 .study-context .course-trigger-copy {
-  gap: 5px;
+  gap: 2px;
 }
 .study-context .course-trigger-label {
-  font-size: 12px;
+  font-size: 10px;
 }
 .study-context .course-trigger-name {
-  font-size: 22px;
-  line-height: 1.3;
-  letter-spacing: -0.5px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.15px;
 }
 .study-picker-course .course-trigger-name {
-  font-size: 19px;
+  font-size: 13px;
 }
 .study-context .course-trigger-chevron {
-  flex-basis: 30px;
-  width: 30px;
-  height: 30px;
+  flex-basis: 24px;
+  width: 24px;
+  height: 24px;
 }
 .study-context .course-trigger-chevron .icon {
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
 }
 .study-context .course-menu {
   width: min(420px, calc(100vw - 36px));
@@ -156,24 +156,7 @@
 }
 @media (max-width: 1100px) {
   .study-context {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.8fr);
-    gap: 12px;
-  }
-  .study-context .course-trigger {
-    padding: 16px 14px;
-    gap: 10px;
-  }
-  .study-context .course-trigger-icon {
-    flex-basis: 36px;
-    width: 36px;
-    height: 42px;
-    border-radius: 12px;
-  }
-  .study-context .course-trigger-name {
-    font-size: 20px;
-  }
-  .study-picker-course .course-trigger-name {
-    font-size: 16px;
+    grid-template-columns: 170px 140px minmax(0, 430px);
   }
 }
 @media (max-width: 900px) {
@@ -187,14 +170,14 @@
 @media (max-width: 760px) {
   .study-context {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-    padding-top: 22px;
-    padding-bottom: 26px;
+    padding-top: 14px;
+    padding-bottom: 18px;
   }
   .study-picker-course {
     grid-column: 1 / -1;
   }
   .study-context .course-trigger {
-    min-height: 86px;
+    min-height: 54px;
   }
   .study-picker-course .course-menu,
   .study-picker-year .course-menu {
@@ -212,31 +195,32 @@
   .study-context {
     width: calc(100% - 36px);
     gap: 10px;
-    padding-top: 20px;
-    padding-bottom: 24px;
+    padding-top: 12px;
+    padding-bottom: 16px;
   }
   .study-context .course-trigger {
-    padding: 13px;
-    gap: 10px;
-    border-radius: 16px;
+    padding: 8px;
+    gap: 8px;
+    border-radius: 13px;
   }
   .study-context .course-trigger-icon {
-    flex-basis: 34px;
-    width: 34px;
-    height: 40px;
+    flex-basis: 28px;
+    width: 28px;
+    height: 31px;
+    border-radius: 9px;
   }
   .study-context .course-trigger-icon .icon {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
   .study-context .course-trigger-name {
-    font-size: 18px;
+    font-size: 13px;
   }
   .study-picker-course .course-trigger-name {
-    font-size: 17px;
+    font-size: 13px;
   }
   .study-context .course-trigger-label {
-    font-size: 11px;
+    font-size: 10px;
   }
   .study-context .course-trigger-chevron {
     flex-basis: 22px;
