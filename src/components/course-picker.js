@@ -13,7 +13,6 @@ export function coursePicker() {
     id: 'course',
     label: 'Предмет',
     name: COURSES[courseId]?.title || (subjects.length ? 'Выбрать предмет' : 'Пока нет предметов'),
-    symbol: courseIcons[courseId] || 'book',
     menuLabel: 'Выбери предмет',
     options: subjects.map(([id, subject]) => ({
       href: subjectHref(id),
@@ -26,7 +25,7 @@ export function coursePicker() {
   });
 }
 
-export function pickerMarkup({ id, label, name, symbol, menuLabel, options, empty }) {
+export function pickerMarkup({ id, label, name, menuLabel, options, empty }) {
   return html`<div class="course-picker study-picker-${id}">
     <button
       type="button"
@@ -36,7 +35,6 @@ export function pickerMarkup({ id, label, name, symbol, menuLabel, options, empt
       aria-expanded="false"
       aria-controls="${id}-menu"
     >
-      <span class="course-trigger-icon">${icon(symbol)}</span>
       <span class="course-trigger-copy"
         ><span class="course-trigger-label">${label}</span>
         <span class="course-trigger-name">${esc(name)}</span></span
