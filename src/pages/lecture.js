@@ -16,7 +16,7 @@ function lectureView(id) {
     read = store.read.includes(id);
   $('#main').innerHTML = html`<div class="container page">
     <div class="breadcrumbs">
-      <a href="${courseHref(`lectures`)}">Все материалы</a>${icon('chevron')}<span
+      <a href="${courseHref(`lectures`)}">Все конспекты</a>${icon('chevron')}<span
         >${esc(l.category)}</span
       >
     </div>
@@ -107,7 +107,7 @@ function lectureView(id) {
                   повторения перед экзаменом.
                 </p>
                 <div class="course-resource-links">
-                  ${button('Все материалы курса', '#sources', 'secondary', 'book')}${l.id === 'os-processes' ? button('Тренажёр планирования', '#scheduling', 'primary', 'cpu') : ''}${button('Вопросы аттестации', '#practice', 'secondary', 'cards')}
+                  ${button('Источники курса', '#sources', 'secondary', 'book')}${l.id === 'os-processes' ? button('Тренажёр планирования', '#scheduling', 'primary', 'cpu') : ''}${button('Вопросы аттестации', '#practice', 'secondary', 'cards')}
                 </div>
               </section>`
             : html`<section class="article-section source-section">

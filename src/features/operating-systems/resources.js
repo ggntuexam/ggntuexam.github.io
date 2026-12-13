@@ -9,7 +9,7 @@ function osSources() {
   $('#main').innerHTML = html`<div class="container page">
     <div class="page-heading">
       <span class="eyebrow">${esc(course().title)}</span>
-      <h1>Всё для подготовки</h1>
+      <h1>Источники</h1>
       <p>Конспекты лекций, вопросы рубежной аттестации и самостоятельная работа.</p>
     </div>
     <div class="resource-grid">

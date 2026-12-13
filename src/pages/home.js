@@ -45,7 +45,7 @@ function home() {
             </h2>
             <p>Выбирай тему, разбирайся в теории и сразу закрепляй.</p>
           </div>
-          <a class="text-link" href="${courseHref(`lectures`)}">Все материалы ${icon('chevron')}</a>
+          <a class="text-link" href="${courseHref(`lectures`)}">Все конспекты ${icon('chevron')}</a>
         </div>
         <div class="filter-row" role="group" aria-label="Разделы лекций">
           ${['Все темы', ...course().categories].map((c, i) => html`<button class="filter-chip ${i === 0 ? 'selected' : ''}" data-home-filter="${c}">${c}</button>`).join('')}

@@ -8,10 +8,10 @@
 .study-context {
   width: min(1240px, calc(100% - 64px));
   display: grid;
-  grid-template-columns: 190px 150px minmax(0, 430px);
-  gap: 12px;
+  grid-template-columns: 180px 140px minmax(0, 420px);
+  gap: 10px;
   margin: 0 auto;
-  padding: 16px 0 20px;
+  padding: 16px 0 22px;
   border-top: 1px solid var(--line);
 }
 .on-purple .study-context {
@@ -23,47 +23,10 @@
 }
 .study-context .course-trigger {
   height: 100%;
-  min-height: 56px;
-  padding: 9px 10px;
-  gap: 10px;
-  border-radius: 15px;
-}
-.study-context .course-trigger-icon {
-  flex-basis: 32px;
-  width: 32px;
-  height: 34px;
-  border-radius: 10px;
-}
-.study-context .course-trigger-icon .icon {
-  width: 19px;
-  height: 19px;
-}
-.study-context .course-trigger-copy {
-  gap: 2px;
-}
-.study-context .course-trigger-label {
-  font-size: 10px;
-}
-.study-context .course-trigger-name {
-  font-size: 14px;
-  line-height: 1.4;
-  letter-spacing: -0.15px;
-}
-.study-picker-course .course-trigger-name {
-  font-size: 13px;
-}
-.study-context .course-trigger-chevron {
-  flex-basis: 24px;
-  width: 24px;
-  height: 24px;
-}
-.study-context .course-trigger-chevron .icon {
-  width: 14px;
-  height: 14px;
 }
 .study-context .course-menu {
   width: min(420px, calc(100vw - 36px));
-  max-height: min(480px, 65dvh);
+  max-height: min(480px, 55dvh);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -154,11 +117,6 @@
 .program-footer {
   grid-template-columns: 1fr 1.5fr;
 }
-@media (max-width: 1100px) {
-  .study-context {
-    grid-template-columns: 170px 140px minmax(0, 430px);
-  }
-}
 @media (max-width: 900px) {
   .header {
     --navigation-height: 76px;
@@ -175,9 +133,6 @@
   }
   .study-picker-course {
     grid-column: 1 / -1;
-  }
-  .study-context .course-trigger {
-    min-height: 54px;
   }
   .study-picker-course .course-menu,
   .study-picker-year .course-menu {
@@ -197,38 +152,6 @@
     gap: 10px;
     padding-top: 12px;
     padding-bottom: 16px;
-  }
-  .study-context .course-trigger {
-    padding: 8px;
-    gap: 8px;
-    border-radius: 13px;
-  }
-  .study-context .course-trigger-icon {
-    flex-basis: 28px;
-    width: 28px;
-    height: 31px;
-    border-radius: 9px;
-  }
-  .study-context .course-trigger-icon .icon {
-    width: 18px;
-    height: 18px;
-  }
-  .study-context .course-trigger-name {
-    font-size: 13px;
-  }
-  .study-picker-course .course-trigger-name {
-    font-size: 13px;
-  }
-  .study-context .course-trigger-label {
-    font-size: 10px;
-  }
-  .study-context .course-trigger-chevron {
-    flex-basis: 22px;
-    width: 22px;
-    height: 22px;
-  }
-  .study-picker-year .course-trigger-icon {
-    display: none;
   }
   .study-picker-year .course-trigger-name {
     white-space: nowrap;

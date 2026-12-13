@@ -9,7 +9,7 @@ function catalog(query = '') {
   $('#main').innerHTML = html`<div class="container page">
     <div class="page-heading">
       <span class="eyebrow">${esc(course().title)}</span>
-      <h1>Материалы к экзамену</h1>
+      <h1>Конспекты к экзамену</h1>
       <p>
         ${courseId === 'os' ? 'Лекции от основ ОС до сценариев Bash: теория, команды и примеры.' : 'Все темы из конспекта: теория, примеры и формулы для повторения.'}
       </p>
