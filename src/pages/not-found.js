@@ -5,8 +5,8 @@ import { button } from '../shared/ui.js';
 function notFound() {
   $('#main').innerHTML = html`<div class="container empty-state page">
     <h1>Кажется, эта тема потерялась</h1>
-    <p>Все доступные лекции находятся в материалах курса.</p>
-    ${button('Открыть материалы', '#lectures')}
+    <p>Все доступные темы собраны в конспектах курса.</p>
+    ${button('Открыть конспекты', '#lectures')}
   </div>`;
 }
 

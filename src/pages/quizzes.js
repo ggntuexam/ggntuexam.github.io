@@ -201,7 +201,7 @@ function finishQuiz(timedOut = false) {
         ><span>${percent}% правильных ответов</span>
       </div>
       <div class="result-actions">
-        ${button('Попробовать ещё раз', done.exam ? '#exam' : `#quiz/${done.topic}`, 'primary', 'rotate')}${button('К материалам', '#lectures', 'secondary', 'book')}
+        ${button('Попробовать ещё раз', done.exam ? '#exam' : `#quiz/${done.topic}`, 'primary', 'rotate')}${button('К конспектам', '#lectures', 'secondary', 'book')}
       </div>
     </div>
     <div class="section-heading compact"><h2>Разбор ответов</h2></div>

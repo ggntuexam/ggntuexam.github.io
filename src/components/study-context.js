@@ -10,7 +10,6 @@ export function studyContext() {
       id: 'faculty',
       label: 'Факультет',
       name: FACULTIES[facultyId].short,
-      symbol: 'university',
       menuLabel: 'Выбери факультет',
       options: Object.entries(FACULTIES).map(([id, faculty]) => ({
         href: academicHref({ facultyId: id, year }),
@@ -24,7 +23,6 @@ export function studyContext() {
       id: 'year',
       label: 'Курс',
       name: `${year} курс`,
-      symbol: 'graduation',
       menuLabel: 'Выбери курс',
       options: STUDY_YEARS.map((value) => ({
         href: academicHref({ facultyId, year: value }),
