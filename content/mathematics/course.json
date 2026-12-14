@@ -1,0 +1,181 @@
+{
+  "title": "Математика",
+  "description": "ИПИТ, 1 курс · Эсмира Докуевна. Восемь конспектов по матрицам, определителям, линейным системам, векторам и прямой на плоскости: объяснения, решения, карточки и квизы.",
+  "teacher": "Эсмира Докуевна",
+  "sourceDescription": "Постраничные Markdown-расшифровки: 14 исходных страниц. Бинарные оригиналы удалены после сверки.",
+  "sourceNote": "Идентификаторы комплектов и исходных страниц сохранены. Поле file указывает на Markdown, anchor — на страницу внутри него. Исходные имена и контрольные суммы записаны в sources/inventory.json. Ошибки и неуверенное чтение отмечены в расшифровках.",
+  "sources": [
+    {
+      "page": 1,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 1,
+      "sourceId": "M01",
+      "pdfPage": 1,
+      "anchor": "m01"
+    },
+    {
+      "page": 2,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 2,
+      "sourceId": "M02",
+      "pdfPage": 2,
+      "anchor": "m02"
+    },
+    {
+      "page": 3,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 3,
+      "sourceId": "M03",
+      "pdfPage": 3,
+      "anchor": "m03"
+    },
+    {
+      "page": 4,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 4,
+      "sourceId": "M04",
+      "pdfPage": 4,
+      "anchor": "m04"
+    },
+    {
+      "page": 5,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 5,
+      "sourceId": "M05",
+      "pdfPage": 5,
+      "anchor": "m05"
+    },
+    {
+      "page": 6,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 6,
+      "sourceId": "M06",
+      "pdfPage": 6,
+      "anchor": "m06"
+    },
+    {
+      "page": 7,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 7,
+      "sourceId": "M07",
+      "pdfPage": 7,
+      "anchor": "m07"
+    },
+    {
+      "page": 8,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 8,
+      "sourceId": "M08",
+      "pdfPage": 8,
+      "anchor": "m08"
+    },
+    {
+      "page": 9,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 9,
+      "sourceId": "M09",
+      "pdfPage": 9,
+      "anchor": "m09"
+    },
+    {
+      "page": 10,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 10,
+      "sourceId": "M10",
+      "pdfPage": 10,
+      "anchor": "m10"
+    },
+    {
+      "page": 11,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 11,
+      "sourceId": "M11",
+      "pdfPage": 11,
+      "anchor": "m11"
+    },
+    {
+      "page": 12,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 12,
+      "sourceId": "M12",
+      "pdfPage": 12,
+      "anchor": "m12"
+    },
+    {
+      "page": 13,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 13,
+      "sourceId": "M13",
+      "pdfPage": 13,
+      "anchor": "m13"
+    },
+    {
+      "page": 14,
+      "file": "sources/mathematics/set-1.md",
+      "original": "Matematika.pdf",
+      "setId": "M",
+      "setLabel": "Конспект 1",
+      "localPage": 14,
+      "sourceId": "M14",
+      "pdfPage": 14,
+      "anchor": "m14"
+    }
+  ],
+  "lectures": [
+    "lectures/01-matrices.json",
+    "lectures/02-determinants.json",
+    "lectures/03-inverse-matrix.json",
+    "lectures/04-linear-systems.json",
+    "lectures/05-vectors.json",
+    "lectures/06-basis-coordinates.json",
+    "lectures/07-vector-products.json",
+    "lectures/08-plane-lines.json"
+  ],
+  "transcripts": [
+    {
+      "id": "M",
+      "label": "Конспект 1",
+      "file": "sources/mathematics/set-1.md",
+      "pages": 14
+    }
+  ]
+}

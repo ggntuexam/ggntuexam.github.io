@@ -2,7 +2,6 @@ import { $ } from '../shared/dom.js';
 import { store } from './state.js';
 import { persist } from './progress.js';
 import { toast } from '../shared/ui.js';
-import { openSource } from '../components/source-viewer.js';
 
 function initializeInteractions() {
   document.addEventListener('click', (e) => {
@@ -23,11 +22,6 @@ function initializeInteractions() {
       saved.setAttribute('aria-pressed', store.saved.includes(id));
       toast(store.saved.includes(id) ? 'Лекция сохранена' : 'Лекция убрана из сохранённого');
     }
-    const source = e.target.closest('[data-source]');
-    if (source) openSource(source.dataset.source);
-  });
-  $('#source-dialog').addEventListener('click', (e) => {
-    if (e.target === $('#source-dialog')) $('#source-dialog').close();
   });
 }
 

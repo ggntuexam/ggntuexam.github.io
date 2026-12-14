@@ -5,8 +5,6 @@ import { esc } from '../shared/dom.js';
 import { html } from '../shared/html.js';
 import { icon } from '../shared/icons.js';
 
-const courseIcons = { statistics: 'chart', os: 'cpu' };
-
 export function coursePicker() {
   const subjects = subjectsFor(academicContext);
   return pickerMarkup({
@@ -17,8 +15,8 @@ export function coursePicker() {
     options: subjects.map(([id, subject]) => ({
       href: subjectHref(id),
       title: subject.short,
-      description: subject.title,
-      symbol: courseIcons[id],
+      description: subject.teacher || subject.title,
+      symbol: subject.icon,
       current: id === courseId,
     })),
     empty: 'Для выбранных факультета и курса материалы пока не добавлены.',

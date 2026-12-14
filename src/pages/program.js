@@ -25,7 +25,7 @@ export function program() {
             .map(
               ([id, subject]) =>
                 html`<a class="program-subject" href="${subjectHref(id)}">
-                  <span class="program-subject-icon">${icon(id === 'os' ? 'cpu' : 'chart')}</span>
+                  <span class="program-subject-icon">${icon(subject.icon)}</span>
                   <h2>${esc(subject.title)}</h2>
                   <span class="text-link">Открыть материалы ${icon('chevron')}</span>
                 </a>`,

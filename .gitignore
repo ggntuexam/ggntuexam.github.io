@@ -2,3 +2,12 @@ node_modules/
 .DS_Store
 coverage/
 *.log
+
+# Исходники используются только до полной расшифровки и не коммитятся.
+/konspects/
+/assets/notes/**/*.pdf
+/assets/notes/**/*.jpg
+/assets/notes/**/*.jpeg
+/assets/notes/**/*.png
+/assets/notes/**/*.docx
+/assets/notes/**/*.pptx

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Сложение векторов</title>
+  <desc id="desc">Слева векторы a и b расположены цепочкой O–A–C. Справа те же векторы отложены из O как стороны параллелограмма. В обоих случаях сумма a+b — вектор OC.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#171f33"/></marker>
+    <marker id="sum" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#962237"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="16" fill="#f7f7f7"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#171f33">
+    <text x="45" y="39">Правило треугольника</text><text x="485" y="39">Правило параллелограмма</text>
+    <g fill="none" stroke="#171f33" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M70 240 235 240"/><path d="M235 240 345 95"/>
+      <path d="M510 240 675 240"/><path d="M510 240 620 95"/>
+    </g>
+    <g fill="none" stroke="#727889" stroke-width="2" stroke-dasharray="7 6"><path d="M620 95 785 95 675 240"/></g>
+    <g fill="none" stroke="#962237" stroke-width="4" marker-end="url(#sum)"><path d="M70 240 345 95"/><path d="M510 240 785 95"/></g>
+    <text x="146" y="267">a</text><text x="306" y="183">b</text><text x="176" y="150" fill="#962237">a + b</text>
+    <text x="586" y="267">a</text><text x="544" y="153">b</text><text x="672" y="138" fill="#962237">a + b</text>
+    <text x="48" y="255">O</text><text x="230" y="276">A</text><text x="352" y="91">C</text>
+    <text x="488" y="255">O</text><text x="670" y="276">A</text><text x="605" y="81">B</text><text x="792" y="91">C</text>
+  </g>
+</svg>

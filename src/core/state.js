@@ -18,9 +18,6 @@ export const best = (id) =>
       .filter((attempt) => attempt.topic === id)
       .map((attempt) => Math.round((attempt.score / attempt.total) * 100)),
   );
-export const sourceImage = (page) =>
-  data.sources.find((source) => source.page === page)?.file || '';
-
 export function activateCourse(id, content, progress, path) {
   courseId = id;
   academicContext = { facultyId: COURSES[id].facultyId, year: COURSES[id].year };

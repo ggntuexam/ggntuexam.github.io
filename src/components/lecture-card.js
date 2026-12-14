@@ -4,7 +4,7 @@ import { icon } from '../shared/icons.js';
 import { courseHref } from '../core/navigation.js';
 import { store } from '../core/state.js';
 import { minutes } from '../shared/format.js';
-import { sourceLabel } from '../shared/course-format.js';
+import { sectionLabel } from '../shared/course-format.js';
 import { illustration } from './lesson-illustrations.js';
 
 function lectureCard(l, i = 0) {
@@ -20,7 +20,7 @@ function lectureCard(l, i = 0) {
     >
     <div class="lesson-card-body">
       <div class="lesson-meta">
-        <span>${icon('book')}${sourceLabel(l)}</span
+        <span>${icon('book')}${sectionLabel(l)}</span
         ><button
           class="save-button icon-button ${store.saved.includes(l.id) ? 'is-saved' : ''}"
           data-save="${l.id}"

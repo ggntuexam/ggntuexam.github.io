@@ -1,0 +1,84 @@
+{
+  "title": "Информатика",
+  "description": "ИПИТ, 1 курс · Хава Сейтхамзатовна. Введение в информатику, системы счисления, архитектура и устройства компьютера: конспекты, карточки и квизы по рукописным записям.",
+  "teacher": "Хава Сейтхамзатовна",
+  "sourceDescription": "Постраничные Markdown-расшифровки: 6 исходных страниц. Бинарные оригиналы удалены после сверки.",
+  "sourceNote": "Идентификаторы комплектов и исходных страниц сохранены. Поле file указывает на Markdown, anchor — на страницу внутри него. Исходные имена и контрольные суммы записаны в sources/inventory.json. Ошибки и неуверенное чтение отмечены в расшифровках.",
+  "sources": [
+    {
+      "page": 1,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 1",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 1,
+      "sourceId": "INFO-A01",
+      "anchor": "info-a01"
+    },
+    {
+      "page": 2,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 2",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 2,
+      "sourceId": "INFO-A02",
+      "anchor": "info-a02"
+    },
+    {
+      "page": 3,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 3",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 3,
+      "sourceId": "INFO-A03",
+      "anchor": "info-a03"
+    },
+    {
+      "page": 4,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 4",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 4,
+      "sourceId": "INFO-A04",
+      "anchor": "info-a04"
+    },
+    {
+      "page": 5,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 5",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 5,
+      "sourceId": "INFO-A05",
+      "anchor": "info-a05"
+    },
+    {
+      "page": 6,
+      "file": "sources/informatics/set-1.md",
+      "original": "Informatika_Konspekt_01.pdf · страница 6",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 6,
+      "sourceId": "INFO-A06",
+      "anchor": "info-a06"
+    }
+  ],
+  "lectures": [
+    "lectures/01-informatics-intro.json",
+    "lectures/02-number-systems.json",
+    "lectures/03-computer-architecture.json",
+    "lectures/04-pc-hardware.json",
+    "lectures/05-peripherals.json"
+  ],
+  "transcripts": [
+    {
+      "id": "A",
+      "label": "Конспект 1",
+      "file": "sources/informatics/set-1.md",
+      "pages": 6
+    }
+  ]
+}

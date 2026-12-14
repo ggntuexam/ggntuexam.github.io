@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="title desc">
+<title id="title">Поле корреляции</title>
+<desc id="desc">Точки по таблице конспектов: (1;68), (2;56), (3;44), (4;36), (5;41), (6;30), (7;21), (8;16), (9;10), (10;2). Линия регрессии в исходнике отсутствует.</desc>
+<rect width="720" height="410" fill="#fff"/>
+<g fill="#62474c" font-family="Arial,sans-serif" font-size="13">
+<path d="M58 313H676" stroke="#f2e4e7"/><text x="45" y="317" text-anchor="end">10</text>
+<path d="M58 276H676" stroke="#f2e4e7"/><text x="45" y="280" text-anchor="end">20</text>
+<path d="M58 239H676" stroke="#f2e4e7"/><text x="45" y="243" text-anchor="end">30</text>
+<path d="M58 202H676" stroke="#f2e4e7"/><text x="45" y="206" text-anchor="end">40</text>
+<path d="M58 165H676" stroke="#f2e4e7"/><text x="45" y="169" text-anchor="end">50</text>
+<path d="M58 128H676" stroke="#f2e4e7"/><text x="45" y="132" text-anchor="end">60</text>
+<path d="M58 91H676" stroke="#f2e4e7"/><text x="45" y="95" text-anchor="end">70</text>
+<path d="M58 54H676" stroke="#f2e4e7"/><text x="45" y="58" text-anchor="end">80</text>
+<path d="M115 350v5" stroke="#876269"/><text x="115" y="376" text-anchor="middle">1</text>
+<path d="M172 350v5" stroke="#876269"/><text x="172" y="376" text-anchor="middle">2</text>
+<path d="M229 350v5" stroke="#876269"/><text x="229" y="376" text-anchor="middle">3</text>
+<path d="M286 350v5" stroke="#876269"/><text x="286" y="376" text-anchor="middle">4</text>
+<path d="M343 350v5" stroke="#876269"/><text x="343" y="376" text-anchor="middle">5</text>
+<path d="M400 350v5" stroke="#876269"/><text x="400" y="376" text-anchor="middle">6</text>
+<path d="M457 350v5" stroke="#876269"/><text x="457" y="376" text-anchor="middle">7</text>
+<path d="M514 350v5" stroke="#876269"/><text x="514" y="376" text-anchor="middle">8</text>
+<path d="M571 350v5" stroke="#876269"/><text x="571" y="376" text-anchor="middle">9</text>
+<path d="M628 350v5" stroke="#876269"/><text x="628" y="376" text-anchor="middle">10</text>
+<path d="M58 25v325h630M52 34l6-9 6 9M679 344l9 6-9 6" fill="none" stroke="#876269" stroke-width="1.5"/>
+<text x="29" y="30">y</text><text x="690" y="375">x</text></g>
+<g fill="#962237">
+<circle cx="115" cy="98.4" r="4.5"/>
+<circle cx="172" cy="142.8" r="4.5"/>
+<circle cx="229" cy="187.2" r="4.5"/>
+<circle cx="286" cy="216.8" r="4.5"/>
+<circle cx="343" cy="198.3" r="4.5"/>
+<circle cx="400" cy="239" r="4.5"/>
+<circle cx="457" cy="272.3" r="4.5"/>
+<circle cx="514" cy="290.8" r="4.5"/>
+<circle cx="571" cy="313" r="4.5"/>
+<circle cx="628" cy="342.6" r="4.5"/>
+</g></svg>

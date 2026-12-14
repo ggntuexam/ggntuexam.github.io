@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
+import { subjectsFor } from '../src/core/academics.js';
 
-test('Both courses work after module extraction and keep progress isolated', async () => {
+test('All courses work and keep progress isolated by faculty, year and subject', async () => {
   const root = new URL('../', import.meta.url);
   const dom = new JSDOM(await readFile(new URL('index.html', root), 'utf8'), {
     url: 'https://exam.test/',
@@ -12,12 +13,6 @@ test('Both courses work after module extraction and keep progress isolated', asy
   const document = window.document;
   window.scrollTo = () => {};
   window.HTMLElement.prototype.scrollIntoView = () => {};
-  window.HTMLDialogElement.prototype.showModal = function () {
-    this.open = true;
-  };
-  window.HTMLDialogElement.prototype.close = function () {
-    this.open = false;
-  };
   Object.assign(globalThis, {
     window,
     document,
@@ -44,9 +39,26 @@ test('Both courses work after module extraction and keep progress isolated', asy
   const { initializeInteractions } = await import('../src/core/events.js');
   const { stopQuiz } = await import('../src/pages/quizzes.js');
   initializeInteractions();
+  const noSourceUI = () => {
+    assert.equal(
+      document.querySelector(
+        '.source-section, .source-thumbnails, .note-sources, .source-card, .course-source-list, [data-source], #source-dialog',
+      ),
+      null,
+      'Original notes and source controls must not be published',
+    );
+    for (const link of document.querySelectorAll('a[href]')) {
+      assert.equal(
+        /^#(?:[^/]+\/)?sources(?:[/?]|$)/.test(link.getAttribute('href')),
+        false,
+        'Removed source pages must not remain in navigation',
+      );
+    }
+  };
   const nav = async (hash) => {
     location.hash = hash;
     await route();
+    noSourceUI();
   };
   const click = (selector) => {
     assert.ok(document.querySelector(selector), selector);
@@ -54,11 +66,12 @@ test('Both courses work after module extraction and keep progress isolated', asy
   };
   const contains = (text) =>
     assert.ok(document.querySelector('main').textContent.replace(/\s+/g, ' ').includes(text), text);
-  const scoped = () => {
+  const scoped = (prefix = 'os') => {
     for (const link of document.querySelectorAll(
       'main a[href^="#"], header a[href^="#"], footer a[href^="#"]',
     )) {
-      if (!link.closest('.course-menu')) assert.match(link.hash, /^#(?:os(?:\/|$)|section-)/);
+      if (!link.closest('.course-menu'))
+        assert.match(link.hash, new RegExp(`^#(?:${prefix}(?:/|$)|section-)`));
     }
   };
   try {
@@ -117,6 +130,11 @@ test('Both courses work after module extraction and keep progress isolated', asy
       await nav('#os/lecture/' + lecture.id);
       contains(lecture.title);
       scoped();
+      assert.ok(document.querySelector('.study-article'));
+      assert.ok(document.querySelector('.article-section[id] strong'));
+      assert.ok(document.querySelector('.article-section[id] em'));
+      assert.ok(document.querySelector('.article-section[id] mark'));
+      assert.equal(document.querySelector('.terms-list, .source-note'), null);
       assert.equal(
         document.querySelectorAll('.article-section[id]').length,
         lecture.sections.length,
@@ -156,26 +174,45 @@ test('Both courses work after module extraction and keep progress isolated', asy
     document.querySelector('#schedule-algorithm').dispatchEvent(new window.Event('change'));
     assert.equal(document.querySelectorAll('.gantt-segment').length, 5);
     scoped();
-    await nav('#os/sources');
-    assert.equal(document.querySelectorAll('.course-source-list article').length, 11);
     await nav('#os/progress');
     contains('Твоя подготовка в цифрах');
     const progress = JSON.parse(localStorage.getItem('ggntu-os-progress-v1'));
     assert.deepEqual(progress.read, ['os-basics']);
     assert.equal(progress.known.length, 1);
     assert.equal(progress.attempts.length, 1);
-    await nav('#lecture/averages');
-    contains('Относительные и средние величины');
-    await nav('#sources');
-    assert.equal(document.querySelectorAll('.source-card').length, 23);
-    assert.match(
-      document.querySelector('.source-card img').getAttribute('src'),
-      /^assets\/notes\/statistics\//,
+    const statisticsManifest = JSON.parse(
+      await readFile(new URL('content/statistics/course.json', root), 'utf8'),
     );
-    click('[data-source="1"]');
-    assert.equal(document.querySelector('dialog').open, true);
-    click('#source-next');
-    assert.match(document.querySelector('#source-title').textContent, /2 из 23/);
+    for (const file of statisticsManifest.lectures) {
+      const lesson = JSON.parse(
+        await readFile(new URL('content/statistics/' + file, root), 'utf8'),
+      );
+      await nav('#lecture/' + lesson.id);
+      contains(lesson.title);
+      assert.ok(document.querySelector('.study-article'));
+      assert.ok(document.querySelector('.article-section[id] strong'));
+      assert.equal(
+        document.querySelectorAll('.article-section[id]').length,
+        lesson.sections.length,
+      );
+      const lessonText = [...document.querySelectorAll('.article-section[id]')]
+        .map((section) => section.textContent)
+        .join(' ');
+      assert.equal(/Конспект [12]:|\*\*|==/.test(lessonText), false);
+    }
+    await nav('#lecture/averages');
+    contains('Абсолютные, относительные и средние величины');
+    assert.equal(document.querySelector('.terms-list'), null);
+    assert.equal(document.querySelector('.source-note'), null);
+    assert.ok(document.querySelector('.note-table'));
+    await nav('#lecture/variance-practice');
+    contains('η²');
+    contains('46,88');
+    assert.ok(document.querySelector('.note-table'));
+    assert.equal(
+      document.querySelector('.lecture-article').textContent.includes('пересчитаны'),
+      false,
+    );
     await nav('#');
     assert.deepEqual(JSON.parse(localStorage.getItem('statistica-progress-v1')), seed);
     await nav('#os/practice');
@@ -183,9 +220,156 @@ test('Both courses work after module extraction and keep progress isolated', asy
     assert.equal(errors.length, 1);
     const storedProgress = localStorage.getItem('ggntu-os-progress-v1');
     await nav('#program?faculty=ipit&year=1');
-    contains('Материалы пока не добавлены');
-    assert.equal(document.querySelectorAll('.study-picker-course .course-option').length, 0);
+    contains('Выбери предмет');
+    contains('Математика');
+    assert.equal(
+      document.querySelectorAll('.program-subject').length,
+      subjectsFor({ facultyId: 'ipit', year: 1 }).length,
+    );
+    assert.ok(document.querySelector('.program-subject[href="#math"]'));
+    assert.ok(document.querySelector('.program-subject[href="#informatics"]'));
+    assert.equal(
+      document.querySelectorAll('.study-picker-course .course-option').length,
+      subjectsFor({ facultyId: 'ipit', year: 1 }).length,
+    );
     assert.equal(document.querySelector('.desktop-nav'), null);
+    await nav('#math');
+    contains('Пойми математику.');
+    contains('Эсмиры Докуевны');
+    assert.equal(
+      document.querySelector('.study-picker-year .course-trigger-name').textContent.trim(),
+      '1 курс',
+    );
+    scoped('math');
+    const mathematicsManifest = JSON.parse(
+      await readFile(new URL('content/mathematics/course.json', root), 'utf8'),
+    );
+    let firstMathLecture;
+    for (const file of mathematicsManifest.lectures) {
+      const lesson = JSON.parse(
+        await readFile(new URL('content/mathematics/' + file, root), 'utf8'),
+      );
+      firstMathLecture ||= lesson;
+      await nav('#math/lecture/' + lesson.id);
+      contains(lesson.title);
+      scoped('math');
+      assert.ok(document.querySelector('.study-article'));
+      assert.ok(document.querySelector('.article-section[id] strong'));
+      assert.equal(
+        document.querySelectorAll('.article-section[id]').length,
+        lesson.sections.length,
+      );
+      assert.equal(document.querySelector('.terms-list, .source-note'), null);
+    }
+    await nav('#math/lecture/' + firstMathLecture.id);
+    click('#mark-read');
+    await nav('#math/flashcards');
+    click('#flash-reveal');
+    click('#flash-known');
+    await nav('#math/quiz/all');
+    for (let i = 0; i < 5; i++) {
+      click('[data-answer="0"]');
+      click('#quiz-next');
+      assert.ok(document.querySelector('.answer-feedback'));
+      click('#quiz-next');
+    }
+    contains('Разбор ответов');
+    scoped('math');
+    await nav('#math/exam');
+    assert.ok(document.querySelector('#exam-timer'));
+    await nav('#math/lectures');
+    assert.equal(document.querySelectorAll('.lesson-card').length, 8);
+    await nav('#math/progress');
+    contains('Твоя подготовка в цифрах');
+    const mathematicsProgress = JSON.parse(localStorage.getItem('ggntu-math-progress-v1'));
+    assert.deepEqual(mathematicsProgress.read, [firstMathLecture.id]);
+    assert.equal(mathematicsProgress.known.length, 1);
+    assert.equal(mathematicsProgress.attempts.length, 1);
+    assert.equal(localStorage.getItem('ggntu-os-progress-v1'), storedProgress);
+    assert.deepEqual(JSON.parse(localStorage.getItem('statistica-progress-v1')), seed);
+    const storedMathematicsProgress = localStorage.getItem('ggntu-math-progress-v1');
+    await nav('#program?faculty=ipit&year=2');
+    assert.ok(document.querySelector('.program-subject[href="#math2"]'));
+    assert.equal(document.querySelector('.program-subject[href="#math"]'), null);
+    await nav('#math2');
+    contains('Пойми математику.');
+    contains('Эсмиры Докуевны');
+    assert.equal(
+      document.querySelector('.study-picker-year .course-trigger-name').textContent.trim(),
+      '2 курс',
+    );
+    scoped('math2');
+    const secondYearMathManifest = JSON.parse(
+      await readFile(new URL('content/mathematics-2/course.json', root), 'utf8'),
+    );
+    let firstSecondYearMathLecture;
+    for (const file of secondYearMathManifest.lectures) {
+      const lesson = JSON.parse(
+        await readFile(new URL('content/mathematics-2/' + file, root), 'utf8'),
+      );
+      firstSecondYearMathLecture ||= lesson;
+      await nav('#math2/lecture/' + lesson.id);
+      contains(lesson.title);
+      scoped('math2');
+      assert.ok(document.querySelector('.study-article'));
+      assert.ok(document.querySelector('.article-section[id] strong'));
+      assert.equal(
+        document.querySelectorAll('.article-section[id]').length,
+        lesson.sections.length,
+      );
+      assert.equal(document.querySelector('.terms-list, .source-note'), null);
+    }
+    await nav('#math2/lecture/' + firstSecondYearMathLecture.id);
+    click('#mark-read');
+    click('[data-save="' + firstSecondYearMathLecture.id + '"]');
+    await nav('#math2/flashcards/' + firstSecondYearMathLecture.id);
+    contains(firstSecondYearMathLecture.terms[0].term);
+    click('#flash-reveal');
+    contains(firstSecondYearMathLecture.terms[0].definition);
+    click('#flash-known');
+    await nav('#math2/quiz/' + firstSecondYearMathLecture.id);
+    for (let i = 0; i < 5; i++) {
+      click('[data-answer="0"]');
+      click('#quiz-next');
+      assert.ok(document.querySelector('.answer-feedback'));
+      click('#quiz-next');
+    }
+    contains('Разбор ответов');
+    scoped('math2');
+    await nav('#math2/exam');
+    assert.ok(document.querySelector('#exam-timer'));
+    await nav('#math2/lectures');
+    assert.equal(
+      document.querySelectorAll('.lesson-card').length,
+      secondYearMathManifest.lectures.length,
+    );
+    document.querySelector('#catalog-search').value = firstSecondYearMathLecture.title;
+    document.querySelector('#catalog-search').dispatchEvent(new window.Event('input'));
+    assert.equal(document.querySelectorAll('.lesson-card').length, 1);
+    await nav('#math2/progress');
+    contains('Твоя подготовка в цифрах');
+    const secondYearMathProgress = JSON.parse(localStorage.getItem('ggntu-math2-progress-v1'));
+    assert.deepEqual(secondYearMathProgress.read, [firstSecondYearMathLecture.id]);
+    assert.deepEqual(secondYearMathProgress.saved, [firstSecondYearMathLecture.id]);
+    assert.equal(secondYearMathProgress.known.length, 1);
+    assert.equal(secondYearMathProgress.attempts.length, 1);
+    assert.equal(localStorage.getItem('ggntu-math-progress-v1'), storedMathematicsProgress);
+    assert.equal(localStorage.getItem('ggntu-os-progress-v1'), storedProgress);
+    assert.deepEqual(JSON.parse(localStorage.getItem('statistica-progress-v1')), seed);
+    for (const hash of [
+      '#sources',
+      '#os/sources',
+      '#math/sources',
+      '#math2/sources',
+      '#informatics/sources',
+    ]) {
+      await nav(hash);
+      assert.equal(location.hash, hash, 'Removed source routes should not redirect');
+      contains('Кажется, эта тема потерялась');
+    }
+    assert.equal(errors.length, 1, 'Removed source routes should render the normal not-found page');
+    assert.equal(errors.length, 1, 'Second-year mathematics should render without new errors');
+    await nav('#program?faculty=ipit&year=1');
     click('#faculty-picker');
     click('.study-picker-faculty a[href*="faculty=energy"]');
     await new Promise((resolve) => window.setTimeout(resolve, 0));
@@ -198,8 +382,14 @@ test('Both courses work after module extraction and keep progress isolated', asy
     );
     await nav('#program?faculty=ipit&year=2');
     contains('Выбери предмет');
-    assert.equal(document.querySelectorAll('.program-subject').length, 2);
-    assert.equal(document.querySelectorAll('.study-picker-course .course-option').length, 2);
+    assert.equal(
+      document.querySelectorAll('.program-subject').length,
+      subjectsFor({ facultyId: 'ipit', year: 2 }).length,
+    );
+    assert.equal(
+      document.querySelectorAll('.study-picker-course .course-option').length,
+      subjectsFor({ facultyId: 'ipit', year: 2 }).length,
+    );
     await nav('#os/lecture/os-memory');
     contains('Управление памятью');
     assert.equal(

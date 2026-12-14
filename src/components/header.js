@@ -33,7 +33,7 @@ function header(home = false) {
                   href="${courseHref(`flashcards`)}"
                   class="${currentPath.startsWith('flashcards') ? 'active' : ''}"
                   >Карточки</a
-                ><a href="${courseHref(`sources`)}">Источники</a>
+                >
               </nav>
               <a
                 class="nav-progress"
@@ -55,7 +55,6 @@ function header(home = false) {
     <nav class="mobile-nav" aria-label="Мобильная навигация" hidden>
       <a href="${courseHref(`lectures`)}">Конспекты</a><a href="${courseHref(`quiz`)}">Квизы</a
       ><a href="${courseHref(`flashcards`)}">Карточки</a
-      ><a href="${courseHref(`sources`)}">Источники</a
       ><a href="${courseHref(`progress`)}">Мой прогресс</a>
     </nav>`;
   disposeCoursePicker = initializeStudyContext($('.study-context'));

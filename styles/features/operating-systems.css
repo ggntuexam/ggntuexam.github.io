@@ -51,55 +51,7 @@
   gap: 12px;
   margin: 22px 0;
 }
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin: 35px 0 52px;
-}
-.resource-card {
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.resource-card .how-icon {
-  width: 46px;
-  height: 46px;
-  margin-bottom: 12px;
-}
-.resource-card h2 {
-  font-size: 21px;
-  line-height: 1.45;
-  letter-spacing: -0.5px;
-  margin: 5px 0 12px;
-}
-.resource-card p {
-  color: #667085;
-  line-height: 1.8;
-  margin: 0 0 23px;
-  font-size: 15px;
-}
-.resource-card .button {
-  margin-top: auto;
-}
-.course-source-list {
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-}
-.course-source-list article {
-  padding: 21px 24px;
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.course-source-list article:last-child {
-  border-bottom: 0;
-}
+
 .source-number {
   font-variant-numeric: tabular-nums;
   font-weight: 800;
@@ -113,24 +65,7 @@
   place-items: center;
   flex-shrink: 0;
 }
-.course-source-list h3 {
-  font-size: 17px;
-  margin: 0 0 7px;
-}
-.course-source-list h3 a:hover {
-  color: var(--purple);
-}
-.course-source-list p {
-  font-size: 12px;
-  color: #667085;
-  overflow-wrap: anywhere;
-  line-height: 1.7;
-  margin: 0;
-}
-.course-source-list article > .text-link {
-  margin-left: auto;
-  white-space: nowrap;
-}
+
 .assessment-list {
   display: grid;
   gap: 10px;
@@ -435,29 +370,10 @@
   }
 }
 @media (max-width: 760px) {
-  .resource-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-  .resource-card {
-    padding: 25px;
-  }
   .homework-grid {
     grid-template-columns: 1fr;
   }
-  .course-source-list article {
-    gap: 13px;
-    padding: 19px;
-  }
-  .course-source-list h3 {
-    font-size: 16px;
-  }
-  .course-source-list article > .text-link {
-    font-size: 13px;
-  }
-  .course-source-list article > div {
-    min-width: 0;
-  }
+
   .schedule-metrics {
     gap: 10px;
   }
@@ -533,15 +449,7 @@
   .homework-card {
     padding: 24px;
   }
-  .course-source-list article {
-    flex-wrap: wrap;
-  }
-  .course-source-list article > div {
-    flex: 1;
-  }
-  .course-source-list article > .text-link {
-    margin-left: 51px;
-  }
+
   .course-resource-links .button,
   .practice-actions .button {
     white-space: normal;

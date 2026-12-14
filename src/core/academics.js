@@ -38,5 +38,5 @@ export function subjectsFor(context) {
 }
 
 export function subjectHref(id) {
-  return id === 'os' ? '#os' : '#';
+  return '#' + COURSES[id].routePrefix;
 }

@@ -11,7 +11,6 @@ import { catalog } from '../pages/catalog.js';
 import { lectureView } from '../pages/lecture.js';
 import { quizHub, startQuiz, stopQuiz } from '../pages/quizzes.js';
 import { flashcards } from '../pages/flashcards.js';
-import { sources } from '../pages/sources.js';
 import { progress } from '../pages/progress.js';
 import { notFound } from '../pages/not-found.js';
 import { osPractice } from '../features/operating-systems/assessment.js';
@@ -55,7 +54,6 @@ export async function route() {
       else if (page === 'quiz') startQuiz(id);
       else if (page === 'exam') startQuiz('all', true);
       else if (page === 'flashcards') flashcards(id || 'all');
-      else if (page === 'sources') sources();
       else if (page === 'progress') progress();
       else if (page === 'practice' && target.courseId === 'os') osPractice();
       else if (page === 'scheduling' && target.courseId === 'os') schedulingView();
@@ -67,7 +65,6 @@ export async function route() {
       document.querySelector('meta[name="description"]').content = content.description;
     }
     window.scrollTo(0, 0);
-    if ($('#source-dialog').open) $('#source-dialog').close();
     $('#main').focus({ preventScroll: true });
   } catch (error) {
     if (version !== routeVersion) return;

@@ -1,0 +1,209 @@
+{
+  "title": "Математика",
+  "description": "ИПИТ, 2 курс. Дифференциальные уравнения, интегралы и числовые ряды по конспекту занятий Эсмиры Докуевны.",
+  "teacher": "Эсмира Докуевна",
+  "sourceDescription": "Постраничные Markdown-расшифровки: 18 исходных страниц. Бинарные оригиналы удалены после сверки.",
+  "sourceNote": "Идентификаторы комплектов и исходных страниц сохранены. Поле file указывает на Markdown, anchor — на страницу внутри него. Исходные имена и контрольные суммы записаны в sources/inventory.json. Ошибки и неуверенное чтение отмечены в расшифровках.",
+  "sources": [
+    {
+      "page": 1,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 1",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 1,
+      "sourceId": "A01",
+      "anchor": "a01"
+    },
+    {
+      "page": 2,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 2",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 2,
+      "sourceId": "A02",
+      "anchor": "a02"
+    },
+    {
+      "page": 3,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 3",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 3,
+      "sourceId": "A03",
+      "anchor": "a03"
+    },
+    {
+      "page": 4,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 4",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 4,
+      "sourceId": "A04",
+      "anchor": "a04"
+    },
+    {
+      "page": 5,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 5",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 5,
+      "sourceId": "A05",
+      "anchor": "a05"
+    },
+    {
+      "page": 6,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 6",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 6,
+      "sourceId": "A06",
+      "anchor": "a06"
+    },
+    {
+      "page": 7,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 7",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 7,
+      "sourceId": "A07",
+      "anchor": "a07"
+    },
+    {
+      "page": 8,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 8",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 8,
+      "sourceId": "A08",
+      "anchor": "a08"
+    },
+    {
+      "page": 9,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 9",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 9,
+      "sourceId": "A09",
+      "anchor": "a09"
+    },
+    {
+      "page": 10,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 10",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 10,
+      "sourceId": "A10",
+      "anchor": "a10"
+    },
+    {
+      "page": 11,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 11",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 11,
+      "sourceId": "A11",
+      "anchor": "a11"
+    },
+    {
+      "page": 12,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 12",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 12,
+      "sourceId": "A12",
+      "anchor": "a12"
+    },
+    {
+      "page": 13,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 13",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 13,
+      "sourceId": "A13",
+      "anchor": "a13"
+    },
+    {
+      "page": 14,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 14",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 14,
+      "sourceId": "A14",
+      "anchor": "a14"
+    },
+    {
+      "page": 15,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 15",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 15,
+      "sourceId": "A15",
+      "anchor": "a15"
+    },
+    {
+      "page": 16,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 16",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 16,
+      "sourceId": "A16",
+      "anchor": "a16"
+    },
+    {
+      "page": 17,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 17",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 17,
+      "sourceId": "A17",
+      "anchor": "a17"
+    },
+    {
+      "page": 18,
+      "file": "sources/mathematics-2/set-1.md",
+      "original": "Matematika_Konspekt_18.pdf — страница 18",
+      "setId": "A",
+      "setLabel": "Конспект 1",
+      "localPage": 18,
+      "sourceId": "A18",
+      "anchor": "a18"
+    }
+  ],
+  "lectures": [
+    "lectures/01-ode-basics.json",
+    "lectures/02-separable-homogeneous.json",
+    "lectures/03-integrals.json",
+    "lectures/04-linear-first-order.json",
+    "lectures/05-order-reduction.json",
+    "lectures/06-constant-coefficients.json",
+    "lectures/07-ode-practice.json",
+    "lectures/08-numerical-series.json",
+    "lectures/09-series-comparison.json",
+    "lectures/10-ratio-root-tests.json"
+  ],
+  "transcripts": [
+    {
+      "id": "A",
+      "label": "Конспект 1",
+      "file": "sources/mathematics-2/set-1.md",
+      "pages": 18
+    }
+  ]
+}

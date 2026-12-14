@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" role="img" aria-labelledby="title desc">
+<title id="title">Экзаменационные баллы и число прогулов</title>
+<desc id="desc">Наблюдения из конспекта и линия наименьших квадратов: y = 69,4667 − 6,7394x. С ростом числа прогулов в этих данных баллы уменьшаются.</desc>
+<rect width="480" height="350" fill="white"/>
+<g fill="#171f33" font-family="Arial,sans-serif" font-size="18">
+<text x="20" y="28">Баллы</text>
+<path d="M50 275H450" stroke="#e6e8ed"/><text x="40" y="281" text-anchor="end">0</text>
+<path d="M50 221H450" stroke="#e6e8ed"/><text x="40" y="227" text-anchor="end">20</text>
+<path d="M50 167H450" stroke="#e6e8ed"/><text x="40" y="173" text-anchor="end">40</text>
+<path d="M50 113H450" stroke="#e6e8ed"/><text x="40" y="119" text-anchor="end">60</text>
+<path d="M50 59H450" stroke="#e6e8ed"/><text x="40" y="65" text-anchor="end">80</text>
+<path d="M88 275v5" stroke="#667085"/><text x="88" y="301" text-anchor="middle">1</text>
+<path d="M126 275v5" stroke="#667085"/><text x="126" y="301" text-anchor="middle">2</text>
+<path d="M164 275v5" stroke="#667085"/><text x="164" y="301" text-anchor="middle">3</text>
+<path d="M202 275v5" stroke="#667085"/><text x="202" y="301" text-anchor="middle">4</text>
+<path d="M240 275v5" stroke="#667085"/><text x="240" y="301" text-anchor="middle">5</text>
+<path d="M278 275v5" stroke="#667085"/><text x="278" y="301" text-anchor="middle">6</text>
+<path d="M316 275v5" stroke="#667085"/><text x="316" y="301" text-anchor="middle">7</text>
+<path d="M354 275v5" stroke="#667085"/><text x="354" y="301" text-anchor="middle">8</text>
+<path d="M392 275v5" stroke="#667085"/><text x="392" y="301" text-anchor="middle">9</text>
+<path d="M430 275v5" stroke="#667085"/><text x="430" y="301" text-anchor="middle">10</text>
+<path d="M50 46v229h408" fill="none" stroke="#667085" stroke-width="1.5"/>
+<text x="278" y="335">Число прогулов</text></g>
+<path d="M88 105.636L430 269.404" stroke="#962237" stroke-width="3" fill="none"/>
+<g fill="#171f33" stroke="white" stroke-width="1.5">
+<circle cx="88" cy="91.4" r="5"/>
+<circle cx="126" cy="123.8" r="5"/>
+<circle cx="164" cy="156.2" r="5"/>
+<circle cx="202" cy="177.8" r="5"/>
+<circle cx="240" cy="164.3" r="5"/>
+<circle cx="278" cy="194" r="5"/>
+<circle cx="316" cy="218.3" r="5"/>
+<circle cx="354" cy="231.8" r="5"/>
+<circle cx="392" cy="248" r="5"/>
+<circle cx="430" cy="269.6" r="5"/>
+</g>
+<g fill="#344054" font-family="Arial,sans-serif" font-size="16"><circle cx="67" cy="330" r="4" fill="#171f33"/><text x="79" y="336">Данные</text><path d="M160 330h22" stroke="#962237" stroke-width="3"/><text x="190" y="336">МНК</text></g>
+</svg>

@@ -17,9 +17,38 @@ function osIllustration(l) {
     ><span class="illustration-symbol">${icon(l.icon)}</span>`;
 }
 
+function mathIllustration(l) {
+  let graphic;
+  if (l.id.includes('determin'))
+    graphic =
+      '<path d="M80 23v83m120-83v83" class="curve"/><text x="104" y="49">a</text><text x="162" y="49">b</text><text x="104" y="91">c</text><text x="162" y="91">d</text><path d="m119 51 39 29m0-29-39 29" class="chart-dash"/><text x="207" y="70">Δ</text>';
+  else if (l.category === 'Матрицы и определители')
+    graphic =
+      '<path d="M91 22H76v85h15m98-85h15v85h-15" class="curve"/><text x="99" y="51">a₁₁</text><text x="156" y="51">a₁₂</text><text x="99" y="92">a₂₁</text><text x="156" y="92">a₂₂</text><path d="M93 65h93m-47-35v70" class="chart-axis"/>';
+  else if (l.category === 'Линейные системы')
+    graphic =
+      '<path d="M38 107h207M53 116V14" class="chart-axis"/><path d="m70 100 140-70M70 30l140 70" class="curve"/><path d="M140 65v42M53 65h87" class="chart-dash"/><circle cx="140" cy="65" r="6" class="chart-dot"/><text x="151" y="58">(x, y)</text>';
+  else if (l.category === 'Аналитическая геометрия')
+    graphic =
+      '<path d="M33 105h216M61 118V15" class="chart-axis"/><path d="m44 103 186-76" class="curve"/><circle cx="118" cy="73" r="5" class="chart-dot"/><text x="87" y="119">Ax + By + C = 0</text><path d="m118 73 23 48" class="chart-dash"/>';
+  else if (l.id.includes('basis'))
+    graphic =
+      '<path d="M55 104h178M55 104V17" class="chart-axis"/><path d="M55 104h70m-10-7 10 7-10 7M55 104V56m-7 10 7-10 7 10M55 104l132-68m-13-1 13 1-7 12" class="curve"/><path d="M187 36v68H55" class="chart-dash"/><text x="129" y="123">i</text><text x="38" y="49">j</text><text x="196" y="34">a</text>';
+  else if (l.id.includes('product'))
+    graphic =
+      '<path d="M62 105h150m-10-7 10 7-10 7M62 105l87-83m-13 3 13-3-3 13" class="curve"/><path d="M102 105a40 40 0 0 0-12-29" class="chart-axis"/><text x="107" y="92">φ</text><text x="217" y="107">a</text><text x="155" y="25">b</text><text x="166" y="58">a · b</text>';
+  else
+    graphic =
+      '<path d="M49 103h94m-10-7 10 7-10 7M49 103l53-74m-12 5 12-5-1 13M49 103 196 29m-13-1 13 1-7 12" class="curve"/><path d="m143 103 53-74h-94" class="chart-dash"/><text x="99" y="122">a</text><text x="67" y="54">b</text><text x="145" y="57">a + b</text>';
+  return html`<svg class="lesson-illustration" viewBox="0 0 280 130" aria-hidden="true">
+      ${graphic}</svg
+    ><span class="illustration-symbol">${icon(l.icon)}</span>`;
+}
+
 function illustration(l, index) {
   const type = l.icon || 'chart';
-  if (courseId === 'os') return osIllustration(l);
+  if (courseId === 'os' || courseId === 'informatics') return osIllustration(l);
+  if (courseId === 'mathematics') return mathIllustration(l);
   let graphic;
   if (type === 'spread' || type === 'mean')
     graphic =

@@ -5,8 +5,8 @@ import { courseHref } from '../core/navigation.js';
 import { button, toast } from '../shared/ui.js';
 import { persist } from '../core/progress.js';
 import { notFound } from './not-found.js';
-import { courseId, lectures, store, findLecture, sourceImage } from '../core/state.js';
-import { sourceLabel } from '../shared/course-format.js';
+import { courseId, lectures, store, findLecture } from '../core/state.js';
+import { noteSection } from '../components/note-content.js';
 import { minutes, qLabel } from '../shared/format.js';
 
 function lectureView(id) {
@@ -33,13 +33,12 @@ function lectureView(id) {
           ${button('Начать квиз', `#quiz/${l.id}`, 'primary')}
         </div>
       </aside>
-      <article class="lecture-article">
+      <article class="lecture-article${l.edition === 'study' ? ' study-article' : ''}">
         <div class="lecture-category ${l.color}">${icon(l.icon)}${esc(l.category)}</div>
         <h1>${esc(l.title)}</h1>
         <p class="lecture-lead">${esc(l.description)}</p>
         <div class="reading-meta">
           <span>${icon('clock')}${minutes(l.minutes)} на чтение</span
-          ><span>${icon('image')}${sourceLabel(l)}</span
           ><button
             class="inline-save ${store.saved.includes(id) ? 'is-saved' : ''}"
             data-save="${id}"
@@ -54,25 +53,29 @@ function lectureView(id) {
             (s, i) =>
               html`<section class="article-section" id="section-${i}">
                 <h2>${esc(s.heading)}</h2>
-                ${(s.paragraphs || []).map((p) => html`<p>${esc(p)}</p>`).join('')}${
-                  s.formula
-                    ? html`<div class="formula-box">
-                        <span>Формула</span>
-                        <div>${esc(s.formula)}</div>
-                      </div>`
-                    : ''
-                }${s.code ? html`<pre class="code-block"><code>${esc(s.code)}</code></pre>` : ''}${
-                  s.example
-                    ? html`<div class="example-box">
-                        <span>${icon('chart')}Разберём на примере</span>
-                        <p>${esc(s.example)}</p>
-                      </div>`
-                    : ''
+                ${
+                  s.blocks
+                    ? noteSection(s)
+                    : html`${(s.paragraphs || []).map((p) => html`<p>${esc(p)}</p>`).join('')}${
+                        s.formula
+                          ? html`<div class="formula-box">
+                              <span>Формула</span>
+                              <div>${esc(s.formula)}</div>
+                            </div>`
+                          : ''
+                      }${s.code ? html`<pre class="code-block"><code>${esc(s.code)}</code></pre>` : ''}${
+                        s.example
+                          ? html`<div class="example-box">
+                              <span>${icon('chart')}Разберём на примере</span>
+                              <p>${esc(s.example)}</p>
+                            </div>`
+                          : ''
+                      }`
                 }
               </section>`,
           )
           .join('')}${
-          l.terms?.length
+          !l.transcription && l.terms?.length
             ? html`<section class="article-section">
                 <h2>Запомни главное</h2>
                 <dl class="terms-list">
@@ -92,33 +95,12 @@ function lectureView(id) {
               </section>`
             : ''
         }${
-          l.notes?.length
+          !l.transcription && l.notes?.length
             ? html`<div class="source-note">
                 <h3>Уточнения к конспекту</h3>
                 ${l.notes.map((n) => html`<p>${esc(n)}</p>`).join('')}
               </div>`
             : ''
-        }${
-          courseId === 'os'
-            ? html`<section class="article-section source-section">
-                <h2>Материал лекции</h2>
-                <p>
-                  ${esc(l.original)} · ${l.slideCount} слайдов. Здесь основные темы изложены для
-                  повторения перед экзаменом.
-                </p>
-                <div class="course-resource-links">
-                  ${button('Источники курса', '#sources', 'secondary', 'book')}${l.id === 'os-processes' ? button('Тренажёр планирования', '#scheduling', 'primary', 'cpu') : ''}${button('Вопросы аттестации', '#practice', 'secondary', 'cards')}
-                </div>
-              </section>`
-            : html`<section class="article-section source-section">
-                <h2>Оригинальный конспект</h2>
-                <p>
-                  Сверь объяснение с записью преподавателя. Фотографии можно увеличить и повернуть.
-                </p>
-                <div class="source-thumbnails">
-                  ${l.pages.map((p) => html`<button data-source="${p}" class="source-thumb"><img src="${sourceImage(p)}" loading="lazy" alt="Страница ${p} рукописного конспекта" /><span>Страница ${p}${icon('zoom')}</span></button>`).join('')}
-                </div>
-              </section>`
         }
         <div class="lecture-complete">
           <div>
@@ -130,6 +112,13 @@ function lectureView(id) {
             ${icon('check')}${read ? 'Тема изучена' : 'Отметить изученной'}</button
           >${button('Пройти квиз', `#quiz/${id}`, 'secondary', 'bolt')}
         </div>
+        ${
+          courseId === 'os'
+            ? html`<div class="course-resource-links">
+                ${l.id === 'os-processes' ? button('Тренажёр планирования', '#scheduling', 'primary', 'cpu') : ''}${button('Вопросы аттестации', '#practice', 'secondary', 'cards')}
+              </div>`
+            : ''
+        }
         <div class="lecture-pagination">
           ${
             i > 0

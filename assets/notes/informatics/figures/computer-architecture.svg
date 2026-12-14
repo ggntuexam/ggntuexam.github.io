@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="650" viewBox="0 0 600 650" role="img" aria-labelledby="title desc">
+  <title id="title">Функциональные части компьютера</title>
+  <desc id="desc">Процессор состоит из устройства управления и арифметико-логического устройства. Он получает постоянные программы из ПЗУ, читает и записывает ОЗУ, получает данные от ввода и передаёт результат выводу. Линии показывают функциональный обмен, а не физическую схему соединений.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#62548f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="648" rx="20" fill="#fcfbff" stroke="#e6e1ef"/>
+  <g fill="none" stroke="#62548f" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M 300 138 V 237"/>
+    <path d="M 300 403 V 499" marker-start="url(#arrow)"/>
+    <path d="M 147 320 H 169"/>
+    <path d="M 431 320 H 453"/>
+  </g>
+  <g stroke="#c8bfdc" stroke-width="2">
+    <rect x="170" y="35" width="260" height="102" rx="14" fill="#eee9f8"/>
+    <rect x="170" y="238" width="260" height="164" rx="14" fill="#eee9f8"/>
+    <rect x="185" y="307" width="108" height="68" rx="10" fill="#fff"/>
+    <rect x="307" y="307" width="108" height="68" rx="10" fill="#fff"/>
+    <rect x="170" y="500" width="260" height="112" rx="14" fill="#e8f4ef"/>
+    <rect x="14" y="263" width="132" height="113" rx="14" fill="#f8eadd"/>
+    <rect x="454" y="263" width="132" height="113" rx="14" fill="#f8eadd"/>
+  </g>
+  <g fill="#302b3e" font-family="Arial, sans-serif" font-size="25" text-anchor="middle">
+    <text x="300" y="76" font-weight="700">ПЗУ</text>
+    <text x="300" y="111" font-size="22">Постоянные программы</text>
+    <text x="300" y="280" font-weight="700">Процессор</text>
+    <text x="239" y="350" font-weight="700">УУ</text>
+    <text x="361" y="350" font-weight="700">АЛУ</text>
+    <text x="300" y="544" font-weight="700">ОЗУ</text>
+    <text x="300" y="580" font-size="22">Программы и данные</text>
+    <text x="80" y="309" font-size="22">Устройство</text>
+    <text x="80" y="343" font-weight="700">ввода</text>
+    <text x="520" y="309" font-size="22">Устройство</text>
+    <text x="520" y="343" font-weight="700">вывода</text>
+    <text x="325" y="184" font-size="20" text-anchor="start">чтение</text>
+    <text x="325" y="455" font-size="20" text-anchor="start">чтение и запись</text>
+  </g>
+</svg>

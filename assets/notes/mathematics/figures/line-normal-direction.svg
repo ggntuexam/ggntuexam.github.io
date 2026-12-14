@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340" role="img" aria-labelledby="title desc">
+  <title id="title">Точка, нормаль и направление прямой</title>
+  <desc id="desc">Прямая l идёт из нижнего левого в верхний правый угол. Из точки M0 на ней отложены направляющий вектор s вдоль прямой и нормаль n перпендикулярно ей. Вектор M0M лежит на прямой, поэтому n·M0M=0.</desc>
+  <defs>
+    <marker id="navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#171f33"/></marker>
+    <marker id="burgundy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#962237"/></marker>
+  </defs>
+  <rect width="800" height="340" rx="16" fill="#f7f7f7"/>
+  <g font-family="Arial, sans-serif" font-size="22" fill="#171f33">
+    <text x="35" y="38">Нормаль перпендикулярна направлению прямой</text>
+    <path d="M100 291 660 104" stroke="#727889" stroke-width="3"/>
+    <path d="M310 221 490 161" stroke="#171f33" stroke-width="5" marker-end="url(#navy)"/>
+    <path d="M310 221 265 86" stroke="#962237" stroke-width="4" marker-end="url(#burgundy)"/>
+    <path d="m332 214-7-22-22 7" stroke="#171f33" stroke-width="2" fill="none"/>
+    <circle cx="310" cy="221" r="5" fill="#171f33"/><circle cx="580" cy="131" r="5" fill="#171f33"/>
+    <text x="303" y="254">M₀</text><text x="582" y="119">M</text><text x="670" y="105">l</text>
+    <text x="220" y="72" fill="#962237">n = (A; B)</text><text x="400" y="217">s = (B; −A)</text>
+    <text x="195" y="310">n · M₀M = 0</text><text x="525" y="282">n · s = 0</text>
+  </g>
+</svg>

@@ -20,8 +20,7 @@ function footer() {
     >
     <p>${esc(course().title)}.<br />Твой конспект. Твой темп. Твой результат.</p>
     <div>
-      <a href="${courseHref(`sources`)}">Источники</a
-      ><a href="${courseHref(`progress`)}">Прогресс на этом устройстве</a>
+      <a href="${courseHref(`progress`)}">Прогресс на этом устройстве</a>
     </div>
     <span class="footer-note">Сделано для подготовки к экзамену</span>
   </div>`;

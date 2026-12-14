@@ -51,9 +51,7 @@
   .lesson-grid {
     gap: 20px;
   }
-  .source-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+
   .mode-card {
     padding: 27px;
     gap: 14px;
@@ -330,18 +328,7 @@
     width: 20px;
     height: 20px;
   }
-  .source-grid {
-    gap: 18px;
-  }
-  .source-photo {
-    height: 230px;
-  }
-  .source-card h2 {
-    font-size: 15px;
-  }
-  .source-card > div > a {
-    font-size: 10px;
-  }
+
   .progress-stats {
     gap: 15px;
   }
@@ -974,22 +961,7 @@
     font-size: 11px;
     line-height: 1.9;
   }
-  .source-thumbnails {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-  }
-  .source-thumb img {
-    height: 115px;
-  }
-  .source-thumb > span {
-    font-size: 8px;
-    padding: 8px;
-    gap: 3px;
-  }
-  .source-thumb .icon {
-    width: 11px;
-    height: 11px;
-  }
+
   .lecture-complete {
     padding: 23px 18px;
     gap: 8px;
@@ -1411,105 +1383,7 @@
     font-size: 10px;
     line-height: 1.9;
   }
-  .source-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-  .source-card {
-    border-radius: 12px;
-  }
-  .source-photo {
-    height: 180px;
-  }
-  .source-photo img {
-    opacity: 0.85;
-  }
-  .source-photo > span {
-    font-size: 8px;
-    padding: 5px 8px;
-    gap: 4px;
-    top: auto;
-    bottom: 9px;
-    transform: translateX(-50%);
-    opacity: 1;
-    background: #ffffffec;
-  }
-  .source-photo > span .icon {
-    width: 10px;
-    height: 10px;
-  }
-  .source-card > div {
-    padding: 12px;
-  }
-  .source-card h2 {
-    font-size: 13px;
-    line-height: 1.4;
-    margin-bottom: 7px;
-  }
-  .source-card > div > a {
-    font-size: 8px;
-    line-height: 1.8;
-    gap: 3px;
-    padding: 3px 0;
-  }
-  .source-card > div > a .icon {
-    width: 9px;
-    height: 9px;
-  }
-  #source-dialog {
-    width: calc(100% - 20px);
-    max-height: calc(100dvh - 20px);
-    border-radius: 13px;
-  }
-  .source-dialog-header {
-    padding: 13px 14px;
-    gap: 10px;
-  }
-  .source-dialog-header h2 {
-    font-size: 13px;
-  }
-  .source-dialog-header p {
-    font-size: 7px;
-    line-height: 1.7;
-  }
-  .source-tools {
-    gap: 0;
-  }
-  .source-tools .icon-button {
-    width: 29px;
-    height: 29px;
-  }
-  .source-tools .icon {
-    width: 16px;
-    height: 16px;
-  }
-  .source-image-stage {
-    height: 66dvh;
-    padding: 9px;
-  }
-  .source-image-stage.zoomed {
-    padding: 15px;
-  }
-  .source-image-stage.zoomed img {
-    width: 1000px;
-  }
-  .source-dialog-bottom {
-    padding: 12px 13px;
-    gap: 8px;
-  }
-  .source-dialog-bottom .button {
-    font-size: 8px;
-    padding: 8px 10px;
-    min-height: 34px;
-    gap: 3px;
-  }
-  .source-dialog-bottom .button .icon {
-    width: 11px;
-    height: 11px;
-  }
-  .source-dialog-bottom .text-link {
-    font-size: 8px;
-  }
+
   .progress-stats {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -1665,16 +1539,6 @@
   }
   .mode-card .button {
     font-size: 9px;
-  }
-  .source-photo {
-    height: 155px;
-  }
-  .source-dialog-bottom .button {
-    font-size: 7px;
-    padding: 8px;
-  }
-  .source-dialog-bottom .text-link {
-    font-size: 7px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

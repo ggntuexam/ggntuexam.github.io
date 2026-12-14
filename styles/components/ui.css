@@ -113,3 +113,24 @@
   height: 17px;
   margin-right: 6px;
 }
+.notice {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  background: #f9f3f4;
+  border: 1px solid #f4eaec;
+  border-radius: 13px;
+  padding: 19px 22px;
+  margin: 30px 0;
+}
+.notice > .icon {
+  width: 21px;
+  height: 21px;
+  color: #c83550;
+  margin-top: 2px;
+}
+.notice p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8d666d;
+}

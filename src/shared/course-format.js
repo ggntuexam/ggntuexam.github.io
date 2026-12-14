@@ -1,9 +1,8 @@
-import { courseId } from '../core/state.js';
 import { plural } from './format.js';
 
-const sourceLabel = (l) =>
-  courseId === 'os'
-    ? `Лекция ${l.number} · ${l.slideCount} слайдов`
-    : `${l.pages.length} ${plural(l.pages.length, ['страница', 'страницы', 'страниц'])} конспекта`;
+const sectionLabel = (lecture) => {
+  const count = lecture.sections.length;
+  return `${count} ${plural(count, ['раздел', 'раздела', 'разделов'])}`;
+};
 
-export { sourceLabel };
+export { sectionLabel };

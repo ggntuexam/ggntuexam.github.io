@@ -8,6 +8,7 @@ import {
   FACULTIES,
   STUDY_YEARS,
   subjectsFor,
+  subjectHref,
   resolveAcademicContext,
 } from '../src/core/academics.js';
 
@@ -19,7 +20,10 @@ for (const [id, course] of Object.entries(COURSES)) {
     const manifestUrl = new URL(course.manifest, root);
     const manifest = await json(manifestUrl);
     assert.ok(manifest.title && manifest.description);
-    assert.equal(manifest.lectures.length, 11);
+    assert.equal(
+      manifest.lectures.length,
+      { statistics: 11, os: 11, mathematics: 8, mathematics2: 10, informatics: 5 }[id],
+    );
     const ids = new Set();
     for (const reference of manifest.lectures) {
       const lecture = await json(new URL(reference, manifestUrl));
@@ -39,7 +43,10 @@ for (const [id, course] of Object.entries(COURSES)) {
     }
     for (const source of manifest.sources) await access(new URL(source.file, root));
     for (const item of manifest.assessment || []) assert.ok(ids.has(item.lecture));
-    assert.equal(manifest.sources.length, id === 'statistics' ? 23 : 0);
+    assert.equal(
+      manifest.sources.length,
+      { statistics: 46, os: 0, mathematics: 14, mathematics2: 18, informatics: 6 }[id],
+    );
   });
 }
 
@@ -50,14 +57,37 @@ test('Existing statistics URLs and namespaced OS routes retain their meaning', (
   assert.equal(parseRoute('#os/lecture/os-memory').id, 'os-memory');
   assert.equal(parseRoute('#os/lectures?q=Linux').query.get('q'), 'Linux');
   assert.equal(parseRoute('#os').page, '');
+  assert.equal(parseRoute('#math').courseId, 'mathematics');
+  assert.equal(parseRoute('#math').page, '');
+  assert.equal(parseRoute('#math/lecture/math-matrices').id, 'math-matrices');
+  assert.equal(parseRoute('#math/quiz/all').page, 'quiz');
+  assert.equal(parseRoute('#math/lectures?q=вектор').query.get('q'), 'вектор');
+  assert.equal(subjectHref('mathematics'), '#math');
+  assert.equal(parseRoute('#math2').courseId, 'mathematics2');
+  assert.equal(parseRoute('#math2').page, '');
+  assert.equal(parseRoute('#math2/lecture/math2-ode-basics').id, 'math2-ode-basics');
+  assert.equal(parseRoute('#math2/quiz/all').page, 'quiz');
+  assert.equal(parseRoute('#math2/flashcards').page, 'flashcards');
+  assert.equal(parseRoute('#math2/lectures?q=уравнения').query.get('q'), 'уравнения');
+  assert.equal(subjectHref('mathematics2'), '#math2');
+  assert.notEqual(COURSES.mathematics2.storage, COURSES.mathematics.storage);
+  assert.equal(COURSES.mathematics2.teacher, 'Эсмира Докуевна');
 });
 
 test('Subjects are available only for their faculty and study year', () => {
-  assert.deepEqual(
-    subjectsFor(DEFAULT_CONTEXT).map(([id]) => id),
-    ['statistics', 'os'],
-  );
-  assert.deepEqual(subjectsFor({ facultyId: 'ipit', year: 1 }), []);
+  for (const context of [DEFAULT_CONTEXT, { facultyId: 'ipit', year: 1 }]) {
+    assert.deepEqual(
+      subjectsFor(context).map(([id]) => id),
+      Object.entries(COURSES)
+        .filter(
+          ([, subject]) => subject.facultyId === context.facultyId && subject.year === context.year,
+        )
+        .map(([id]) => id),
+    );
+  }
+  assert.ok(subjectsFor(DEFAULT_CONTEXT).some(([id]) => id === 'statistics'));
+  assert.ok(subjectsFor(DEFAULT_CONTEXT).some(([id]) => id === 'os'));
+  assert.ok(subjectsFor({ facultyId: 'ipit', year: 1 }).some(([id]) => id === 'mathematics'));
   assert.deepEqual(subjectsFor({ facultyId: 'energy', year: 2 }), []);
   assert.deepEqual(
     resolveAcademicContext(new URLSearchParams('faculty=unknown&year=99')),
